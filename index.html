@@ -1,3464 +1,1641 @@
 <!DOCTYPE html>
-<html lang="rw" data-theme="dark">
+<html lang="rw">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<meta name="theme-color" content="#0a0612">
-<title>TYAZA · Umuvugizi w'Umutima</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&family=Crimson+Pro:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#08051a">
+<title>TYAZA — Igisubizo kindimo</title>
 <script src="https://js.puter.com/v2/"></script>
 <style>
-* { margin: 0; padding: 0; box-sizing: border-box; }
-
-:root {
-  /* Premium 2030 Color System */
-  --primary: #a78bfa;
-  --primary-glow: #8b5cf6;
-  --secondary: #f472b6;
-  --secondary-glow: #ec4899;
-  --accent: #34d399;
-  --accent-glow: #10b981;
-  
-  /* Deep Space Backgrounds */
-  --bg-deep: #030014;
-  --bg-void: #0a0612;
-  --surface-0: rgba(10, 6, 18, 0.4);
-  --surface-1: rgba(19, 13, 36, 0.6);
-  --surface-2: rgba(26, 20, 51, 0.7);
-  --surface-3: rgba(45, 35, 82, 0.5);
-  --surface-glass: rgba(255, 255, 255, 0.03);
-  
-  /* Text Hierarchy */
-  --text-primary: #f8fafc;
-  --text-secondary: #e2e8f0;
-  --text-tertiary: #94a3b8;
-  --text-muted: #64748b;
-  
-  /* Status Colors */
-  --success: #34d399;
-  --error: #f87171;
-  --warning: #fbbf24;
-  --info: #60a5fa;
-  
-  /* Risk Indicators */
-  --risk-high: #ef4444;
-  --risk-medium: #f59e0b;
-  --risk-low: #22c55e;
-  
-  /* Spacing & Radius */
-  --radius-sm: 12px;
-  --radius-md: 16px;
-  --radius-lg: 24px;
-  --radius-xl: 32px;
-  --radius-full: 9999px;
-  
-  /* Premium Shadows */
-  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
-  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.4);
-  --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.5);
-  --shadow-glow: 0 0 60px rgba(139, 92, 246, 0.3);
-  --shadow-glow-intense: 0 0 80px rgba(139, 92, 246, 0.5);
-  
-  /* Glass Effects */
-  --glass-blur: blur(20px);
-  --glass-blur-heavy: blur(40px);
-  --glass-border: rgba(255, 255, 255, 0.08);
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  background: var(--bg-deep);
-  color: var(--text-primary);
-  min-height: 100vh;
-  min-height: 100dvh;
-  overflow: hidden;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  letter-spacing: -0.01em;
-}
-
-/* Premium Scrollbar */
-::-webkit-scrollbar { width: 8px; }
-::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { 
-  background: linear-gradient(180deg, var(--primary-glow), var(--secondary-glow));
-  border-radius: var(--radius-full);
-  transition: all 0.3s;
-}
-::-webkit-scrollbar-thumb:hover { 
-  background: linear-gradient(180deg, var(--primary), var(--secondary));
-}
-
-/* ============================================
-   AURORA BACKGROUND - Living, Breathing
-   ============================================ */
-.aurora-bg {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  overflow: hidden;
-}
-
-.aurora-layer {
-  position: absolute;
-  width: 150%;
-  height: 150%;
-  border-radius: 50%;
-  filter: blur(120px);
-  opacity: 0.4;
-  animation: auroraFloat 30s ease-in-out infinite;
-}
-
-.aurora-layer-1 {
-  background: radial-gradient(circle, rgba(139, 92, 246, 0.3) 0%, transparent 70%);
-  top: -50%;
-  left: -25%;
-  animation-delay: 0s;
-}
-
-.aurora-layer-2 {
-  background: radial-gradient(circle, rgba(236, 72, 153, 0.25) 0%, transparent 70%);
-  bottom: -50%;
-  right: -25%;
-  animation-delay: -10s;
-}
-
-.aurora-layer-3 {
-  background: radial-gradient(circle, rgba(16, 185, 129, 0.2) 0%, transparent 70%);
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  animation-delay: -20s;
-}
-
-@keyframes auroraFloat {
-  0%, 100% { 
-    transform: translate(0, 0) scale(1) rotate(0deg);
-    opacity: 0.4;
-  }
-  25% { 
-    transform: translate(5%, -5%) scale(1.1) rotate(90deg);
-    opacity: 0.5;
-  }
-  50% { 
-    transform: translate(-5%, 5%) scale(0.9) rotate(180deg);
-    opacity: 0.3;
-  }
-  75% { 
-    transform: translate(3%, 3%) scale(1.05) rotate(270deg);
-    opacity: 0.45;
-  }
-}
-
-/* Particle Stars */
-.stars {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-}
-
-.star {
-  position: absolute;
-  width: 2px;
-  height: 2px;
-  background: white;
-  border-radius: 50%;
-  box-shadow: 0 0 6px rgba(255, 255, 255, 0.8);
-  animation: twinkle 4s ease-in-out infinite;
-}
-
-@keyframes twinkle {
-  0%, 100% { opacity: 0.2; transform: scale(1); }
-  50% { opacity: 1; transform: scale(1.5); }
-}
-
-/* ============================================
-   APP LAYOUT - Spatial Design
-   ============================================ */
-.app {
-  display: flex;
-  width: 100vw;
-  width: 100dvw;
-  height: 100vh;
-  height: 100dvh;
-  position: relative;
-  overflow: hidden;
-}
-
-/* ============================================
-   SIDEBAR - Premium Glass Panel
-   ============================================ */
-.sidebar {
-  width: 360px;
-  height: 100vh;
-  height: 100dvh;
-  background: var(--surface-1);
-  backdrop-filter: var(--glass-blur-heavy);
-  -webkit-backdrop-filter: var(--glass-blur-heavy);
-  border-right: 1px solid var(--glass-border);
-  display: flex;
-  flex-direction: column;
-  position: relative;
-  z-index: 20;
-  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-  flex-shrink: 0;
-  box-shadow: 4px 0 40px rgba(0, 0, 0, 0.3);
-}
-
-.sidebar-header {
-  padding: 24px;
-  border-bottom: 1px solid var(--glass-border);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  background: var(--surface-0);
-  backdrop-filter: var(--glass-blur);
-  flex-shrink: 0;
-}
-
-.logo {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  cursor: pointer;
-  transition: all 0.3s;
-}
-
-.logo:hover {
-  transform: scale(1.02);
-}
-
-.logo-icon {
-  width: 52px;
-  height: 52px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: linear-gradient(135deg, var(--primary-glow), var(--secondary-glow));
-  border-radius: var(--radius-md);
-  font-size: 1.6rem;
-  box-shadow: var(--shadow-glow);
-  flex-shrink: 0;
-  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-  overflow: hidden;
-  position: relative;
-}
-
-.logo-icon::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(135deg, rgba(255,255,255,0.2), transparent);
-  opacity: 0;
-  transition: opacity 0.3s;
-}
-
-.logo-icon:hover::before {
-  opacity: 1;
-}
-
-.logo-icon:hover {
-  transform: rotate(-8deg) scale(1.1);
-  box-shadow: var(--shadow-glow-intense);
-}
-
-.logo-icon img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.logo-text .title {
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 1.35rem;
-  font-weight: 700;
-  background: linear-gradient(135deg, var(--primary), var(--secondary));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  letter-spacing: -0.02em;
-}
-
-.logo-text .subtitle {
-  font-size: 0.7rem;
-  color: var(--text-tertiary);
-  text-transform: uppercase;
-  letter-spacing: 0.15em;
-  font-weight: 500;
-}
-
-.sidebar-close {
-  display: none;
-  width: 40px;
-  height: 40px;
-  border: 1px solid var(--glass-border);
-  background: var(--surface-2);
-  backdrop-filter: var(--glass-blur);
-  border-radius: var(--radius-sm);
-  color: var(--text-secondary);
-  cursor: pointer;
-  align-items: center;
-  justify-content: center;
-  transition: all 0.3s;
-}
-
-.sidebar-close:hover {
-  background: var(--surface-3);
-  color: var(--text-primary);
-  transform: rotate(90deg);
-}
-
-.sidebar-content {
-  flex: 1;
-  overflow-y: auto;
-  padding: 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
-.sidebar-section-title {
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: var(--text-tertiary);
-  text-transform: uppercase;
-  letter-spacing: 0.15em;
-  padding: 0 8px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 8px;
-}
-
-/* Premium Buttons */
-.new-chat-btn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  width: 100%;
-  padding: 18px;
-  background: linear-gradient(135deg, rgba(139, 92, 246, 0.15), rgba(236, 72, 153, 0.1));
-  border: 1px solid rgba(236, 72, 153, 0.3);
-  border-radius: var(--radius-md);
-  color: var(--text-primary);
-  font-family: inherit;
-  font-size: 0.9rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-  pointer-events: auto;
-  position: relative;
-  overflow: hidden;
-}
-
-.new-chat-btn::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(135deg, rgba(139, 92, 246, 0.2), rgba(236, 72, 153, 0.15));
-  opacity: 0;
-  transition: opacity 0.3s;
-}
-
-.new-chat-btn:hover::before {
-  opacity: 1;
-}
-
-.new-chat-btn:hover {
-  transform: translateY(-3px);
-  box-shadow: var(--shadow-glow);
-  border-color: var(--primary);
-}
-
-.new-chat-btn:active {
-  transform: translateY(-1px);
-}
-
-/* Settings Cards */
-.settings-card {
-  background: var(--surface-2);
-  backdrop-filter: var(--glass-blur);
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-md);
-  padding: 18px;
-  transition: all 0.3s;
-}
-
-.settings-card:hover {
-  border-color: rgba(139, 92, 246, 0.2);
-  box-shadow: 0 4px 20px rgba(139, 92, 246, 0.1);
-}
-
-.settings-row {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.settings-label {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 0.75rem;
-  color: var(--text-tertiary);
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  font-weight: 600;
-}
-
-/* Mood Quick Select */
-.mood-quick {
-  display: flex;
-  justify-content: space-between;
-  gap: 6px;
-}
-
-.mood-btn-small {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: var(--surface-3);
-  backdrop-filter: var(--glass-blur);
-  border: 2px solid var(--glass-border);
-  color: var(--text-secondary);
-  font-size: 1.3rem;
-  cursor: pointer;
-  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-  pointer-events: auto;
-  position: relative;
-}
-
-.mood-btn-small::after {
-  content: '';
-  position: absolute;
-  inset: -4px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, var(--primary), var(--secondary));
-  opacity: 0;
-  transition: opacity 0.3s;
-  z-index: -1;
-}
-
-.mood-btn-small:hover {
-  transform: scale(1.2) rotate(5deg);
-  border-color: var(--primary);
-  box-shadow: 0 0 30px rgba(139, 92, 246, 0.4);
-}
-
-.mood-btn-small:hover::after {
-  opacity: 0.3;
-}
-
-.mood-btn-small.active {
-  border-color: var(--primary);
-  background: rgba(139, 92, 246, 0.25);
-  box-shadow: 0 0 40px rgba(139, 92, 246, 0.5);
-}
-
-/* Voice Controls */
-.voice-controls {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 14px;
-  margin-top: 12px;
-}
-
-.voice-control-item {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.voice-control-label {
-  display: flex;
-  justify-content: space-between;
-  font-size: 0.75rem;
-  color: var(--text-tertiary);
-  font-weight: 500;
-}
-
-.voice-control-value {
-  color: var(--primary);
-  font-weight: 600;
-}
-
-/* Premium Slider */
-.slider {
-  appearance: none;
-  width: 100%;
-  height: 6px;
-  background: var(--surface-3);
-  border-radius: var(--radius-full);
-  outline: none;
-  cursor: pointer;
-  transition: all 0.3s;
-}
-
-.slider:hover {
-  background: var(--surface-2);
-}
-
-.slider::-webkit-slider-thumb {
-  appearance: none;
-  width: 20px;
-  height: 20px;
-  background: linear-gradient(135deg, var(--primary), var(--secondary));
-  border-radius: 50%;
-  cursor: pointer;
-  box-shadow: 0 4px 16px rgba(139, 92, 246, 0.5);
-  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-.slider::-webkit-slider-thumb:hover {
-  transform: scale(1.3);
-  box-shadow: 0 6px 24px rgba(139, 92, 246, 0.7);
-}
-
-/* Premium Select */
-.select {
-  appearance: none;
-  width: 100%;
-  padding: 12px 16px;
-  font-family: inherit;
-  font-size: 0.9rem;
-  color: var(--text-primary);
-  background: var(--surface-3);
-  backdrop-filter: var(--glass-blur);
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-sm);
-  outline: none;
-  cursor: pointer;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: right 14px center;
-  transition: all 0.3s;
-}
-
-.select:hover {
-  border-color: rgba(139, 92, 246, 0.3);
-}
-
-.select:focus {
-  border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.15);
-}
-
-/* History List */
-.history-list {
-  flex: 1;
-  overflow-y: auto;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  min-height: 100px;
-  max-height: 240px;
-}
-
-.history-empty {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 32px;
-  color: var(--text-tertiary);
-  text-align: center;
-  gap: 10px;
-}
-
-.history-item {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  padding: 14px;
-  background: var(--surface-2);
-  backdrop-filter: var(--glass-blur);
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-sm);
-  cursor: pointer;
-  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-  pointer-events: auto;
-  position: relative;
-  overflow: hidden;
-}
-
-.history-item::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  width: 3px;
-  background: linear-gradient(180deg, var(--primary), var(--secondary));
-  opacity: 0;
-  transition: opacity 0.3s;
-}
-
-.history-item:hover {
-  background: var(--surface-3);
-  border-color: rgba(139, 92, 246, 0.3);
-  transform: translateX(6px);
-  box-shadow: 0 4px 20px rgba(139, 92, 246, 0.15);
-}
-
-.history-item:hover::before {
-  opacity: 1;
-}
-
-.history-item.active {
-  background: rgba(236, 72, 153, 0.15);
-  border-color: var(--secondary);
-  box-shadow: 0 4px 24px rgba(236, 72, 153, 0.2);
-}
-
-.history-item.active::before {
-  opacity: 1;
-}
-
-.history-title {
-  font-size: 0.9rem;
-  font-weight: 600;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.history-meta {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: 0.75rem;
-  color: var(--text-tertiary);
-}
-
-/* Info Card */
-.info-card {
-  background: linear-gradient(135deg, rgba(139, 92, 246, 0.1), rgba(236, 72, 153, 0.08));
-  backdrop-filter: var(--glass-blur);
-  border: 1px solid rgba(139, 92, 246, 0.2);
-  border-radius: var(--radius-md);
-  padding: 18px;
-  font-size: 0.8rem;
-  color: var(--text-tertiary);
-  position: relative;
-  overflow: hidden;
-}
-
-.info-card::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 2px;
-  background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
-  background-size: 200% 100%;
-  animation: gradientShift 3s ease infinite;
-}
-
-@keyframes gradientShift {
-  0%, 100% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-}
-
-.info-card-title {
-  font-size: 0.95rem;
-  font-weight: 700;
-  color: var(--secondary);
-  margin-bottom: 10px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.info-card-title img {
-  width: 26px;
-  height: 26px;
-  border-radius: 6px;
-}
-
-.memory-stats {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-  margin-top: 10px;
-}
-
-.memory-stat {
-  background: var(--surface-3);
-  backdrop-filter: var(--glass-blur);
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-sm);
-  padding: 10px 14px;
-  text-align: center;
-  transition: all 0.3s;
-}
-
-.memory-stat:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 16px rgba(139, 92, 246, 0.2);
-}
-
-.memory-stat .stat-value {
-  font-size: 1.2rem;
-  font-weight: 800;
-  background: linear-gradient(135deg, var(--primary), var(--secondary));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.memory-stat .stat-label {
-  font-size: 0.65rem;
-  color: var(--text-tertiary);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  font-weight: 600;
-}
-
-/* ============================================
-   CHAT MAIN - Immersive Experience
-   ============================================ */
-.chat-main {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  position: relative;
-  background: transparent;
-}
-
-.chat-header {
-  height: 72px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 28px;
-  background: var(--surface-1);
-  backdrop-filter: var(--glass-blur-heavy);
-  border-bottom: 1px solid var(--glass-border);
-  flex-shrink: 0;
-  gap: 12px;
-  position: relative;
-  z-index: 10;
-}
-
-.header-left {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  min-width: 0;
-}
-
-.menu-toggle {
-  display: none;
-  width: 44px;
-  height: 44px;
-  border: 1px solid var(--glass-border);
-  background: var(--surface-2);
-  backdrop-filter: var(--glass-blur);
-  color: var(--text-secondary);
-  font-size: 1.2rem;
-  cursor: pointer;
-  border-radius: var(--radius-sm);
-  transition: all 0.3s;
-  pointer-events: auto;
-}
-
-.menu-toggle:hover {
-  background: var(--surface-3);
-  color: var(--text-primary);
-  transform: scale(1.05);
-}
-
-.chat-avatar {
-  width: 44px;
-  height: 44px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: linear-gradient(135deg, var(--primary-glow), var(--secondary-glow));
-  border-radius: var(--radius-sm);
-  font-weight: 700;
-  font-size: 1.3rem;
-  flex-shrink: 0;
-  overflow: hidden;
-  box-shadow: var(--shadow-glow);
-  position: relative;
-}
-
-.chat-avatar::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(135deg, rgba(255,255,255,0.2), transparent);
-  opacity: 0;
-  transition: opacity 0.3s;
-}
-
-.chat-avatar:hover::after {
-  opacity: 1;
-}
-
-.chat-avatar img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.chat-info h1 {
-  font-size: 1.1rem;
-  font-weight: 700;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  letter-spacing: -0.02em;
-}
-
-.chat-status {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 0.75rem;
-  color: var(--text-tertiary);
-  font-weight: 500;
-}
-
-.status-dot {
-  width: 8px;
-  height: 8px;
-  background: var(--success);
-  border-radius: 50%;
-  box-shadow: 0 0 12px var(--success);
-  animation: pulse 2s ease-in-out infinite;
-}
-
-@keyframes pulse {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.6; transform: scale(1.3); }
-}
-
-.risk-indicators {
-  display: none;
-  gap: 6px;
-  align-items: center;
-}
-
-.risk-indicators.visible { display: flex; }
-
-.risk-badge {
-  font-size: 0.65rem;
-  padding: 4px 10px;
-  border-radius: var(--radius-full);
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  backdrop-filter: var(--glass-blur);
-  border: 1px solid;
-}
-
-.risk-badge.high { 
-  background: rgba(239, 68, 68, 0.2);
-  border-color: var(--risk-high);
-  color: var(--risk-high);
-  box-shadow: 0 0 20px rgba(239, 68, 68, 0.3);
-}
-
-.header-actions {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-shrink: 0;
-}
-
-/* Premium Buttons */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 10px 18px;
-  font-family: inherit;
-  font-size: 0.9rem;
-  font-weight: 600;
-  border: 1px solid transparent;
-  border-radius: var(--radius-sm);
-  cursor: pointer;
-  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-  pointer-events: auto;
-  position: relative;
-  overflow: hidden;
-}
-
-.btn::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(135deg, rgba(255,255,255,0.1), transparent);
-  opacity: 0;
-  transition: opacity 0.3s;
-}
-
-.btn:hover::before {
-  opacity: 1;
-}
-
-.btn:active {
-  transform: scale(0.96);
-}
-
-.btn-primary {
-  background: linear-gradient(135deg, var(--primary-glow), var(--secondary-glow));
-  color: white;
-  box-shadow: var(--shadow-glow);
-}
-
-.btn-primary:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 12px 40px rgba(139, 92, 246, 0.5);
-}
-
-.btn-secondary {
-  background: var(--surface-2);
-  backdrop-filter: var(--glass-blur);
-  border-color: var(--glass-border);
-  color: var(--text-primary);
-}
-
-.btn-secondary:hover {
-  background: var(--surface-3);
-  border-color: rgba(139, 92, 246, 0.3);
-  transform: translateY(-1px);
-}
-
-.btn-ghost {
-  background: transparent;
-  color: var(--text-secondary);
-  border: 1px solid var(--glass-border);
-}
-
-.btn-ghost:hover {
-  background: var(--surface-2);
-  color: var(--text-primary);
-  border-color: rgba(139, 92, 246, 0.3);
-}
-
-.btn-danger {
-  background: var(--error);
-  color: white;
-  box-shadow: 0 0 30px rgba(248, 113, 113, 0.4);
-}
-
-.btn-danger:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 32px rgba(248, 113, 113, 0.6);
-}
-
-.btn-icon {
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  border-radius: var(--radius-sm);
-}
-
-.btn-sm {
-  padding: 8px 14px;
-  font-size: 0.8rem;
-}
-
-.btn-block {
-  width: 100%;
-}
-
-/* ============================================
-   MESSAGES - Premium Chat Experience
-   ============================================ */
-.messages {
-  flex: 1;
-  overflow-y: auto;
-  padding: 28px;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  scroll-behavior: smooth;
-}
-
-/* Welcome Screen */
-.welcome {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 40px;
-  text-align: center;
-  gap: 20px;
-  animation: fadeUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-@keyframes fadeUp {
-  from { 
-    opacity: 0; 
-    transform: translateY(30px) scale(0.95);
-  }
-  to { 
-    opacity: 1; 
-    transform: translateY(0) scale(1);
-  }
-}
-
-.welcome-icon {
-  width: 160px;
-  height: 160px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: linear-gradient(135deg, var(--primary-glow), var(--secondary-glow));
-  border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
-  font-size: 4.5rem;
-  box-shadow: var(--shadow-glow-intense);
-  animation: morph 12s ease-in-out infinite, float 6s ease-in-out infinite;
-  overflow: hidden;
-  position: relative;
-}
-
-.welcome-icon::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(135deg, rgba(255,255,255,0.3), transparent);
-  opacity: 0.5;
-}
-
-.welcome-icon img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  position: relative;
-  z-index: 1;
-}
-
-@keyframes morph {
-  0%, 100% { border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%; }
-  33% { border-radius: 70% 30% 50% 50% / 30% 60% 40% 70%; }
-  66% { border-radius: 30% 70% 40% 60% / 60% 30% 70% 40%; }
-}
-
-@keyframes float {
-  0%, 100% { transform: translateY(0) rotate(0deg); }
-  50% { transform: translateY(-16px) rotate(2deg); }
-}
-
-.welcome-title {
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 4rem;
-  font-weight: 800;
-  background: linear-gradient(135deg, var(--primary), var(--secondary), var(--accent));
-  background-size: 200% 200%;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  animation: gradientShift 4s ease infinite;
-  letter-spacing: -0.03em;
-}
-
-.welcome-subtitle {
-  font-family: 'Crimson Pro', serif;
-  font-size: 1.35rem;
-  font-style: italic;
-  color: var(--text-tertiary);
-  font-weight: 500;
-}
-
-.welcome-quote {
-  font-family: 'Crimson Pro', serif;
-  font-size: 1.15rem;
-  color: var(--text-tertiary);
-  max-width: 550px;
-  line-height: 2;
-  padding: 24px 36px;
-  background: var(--surface-2);
-  backdrop-filter: var(--glass-blur-heavy);
-  border: 1px solid rgba(139, 92, 246, 0.15);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-md);
-  position: relative;
-}
-
-.welcome-quote::before {
-  content: '"';
-  position: absolute;
-  top: -10px;
-  left: 20px;
-  font-size: 4rem;
-  color: var(--primary);
-  opacity: 0.3;
-  font-family: serif;
-}
-
-.suggestions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  justify-content: center;
-  max-width: 650px;
-}
-
-.suggestion-btn {
-  padding: 14px 24px;
-  background: var(--surface-2);
-  backdrop-filter: var(--glass-blur);
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-full);
-  color: var(--text-secondary);
-  font-family: inherit;
-  font-size: 0.9rem;
-  font-weight: 500;
-  cursor: pointer;
-  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-  pointer-events: auto;
-}
-
-.suggestion-btn:hover {
-  background: rgba(139, 92, 246, 0.2);
-  border-color: var(--primary);
-  color: var(--text-primary);
-  transform: translateY(-3px) scale(1.05);
-  box-shadow: var(--shadow-glow);
-}
-
-/* Message Bubbles */
-.message {
-  display: flex;
-  gap: 18px;
-  max-width: 85%;
-  animation: slideMsg 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-@keyframes slideMsg {
-  from { 
-    opacity: 0; 
-    transform: translateY(15px) scale(0.96);
-  }
-  to { 
-    opacity: 1; 
-    transform: translateY(0) scale(1);
-  }
-}
-
-.message.user { 
-  align-self: flex-end; 
-  flex-direction: row-reverse;
-}
-
-.message.assistant { 
-  align-self: flex-start;
-}
-
-.msg-avatar {
-  width: 48px;
-  height: 48px;
-  border-radius: var(--radius-sm);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: linear-gradient(135deg, var(--primary-glow), var(--secondary-glow));
-  flex-shrink: 0;
-  font-size: 1.3rem;
-  overflow: hidden;
-  box-shadow: var(--shadow-glow);
-  position: relative;
-}
-
-.msg-avatar::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(135deg, rgba(255,255,255,0.2), transparent);
-  opacity: 0;
-  transition: opacity 0.3s;
-}
-
-.message:hover .msg-avatar::after {
-  opacity: 1;
-}
-
-.msg-avatar img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.message.user .msg-avatar { 
-  background: var(--surface-3);
-  backdrop-filter: var(--glass-blur);
-  border: 1px solid var(--glass-border);
-  box-shadow: var(--shadow-md);
-}
-
-.msg-bubble {
-  padding: 18px 24px;
-  border-radius: var(--radius-md);
-  line-height: 1.8;
-  word-wrap: break-word;
-  max-width: 100%;
-  position: relative;
-  backdrop-filter: var(--glass-blur);
-  transition: all 0.3s;
-}
-
-.message.user .msg-bubble {
-  background: var(--surface-2);
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-md) var(--radius-md) 4px var(--radius-md);
-  box-shadow: var(--shadow-md);
-}
-
-.message.assistant .msg-bubble {
-  background: var(--surface-1);
-  border: 1px solid rgba(139, 92, 246, 0.15);
-  border-radius: var(--radius-md) var(--radius-md) var(--radius-md) 4px;
-  box-shadow: 0 8px 32px rgba(139, 92, 246, 0.1);
-}
-
-.msg-meta {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 0 10px;
-  font-size: 0.75rem;
-  color: var(--text-tertiary);
-  margin-top: 6px;
-}
-
-.msg-actions {
-  display: flex;
-  gap: 6px;
-  opacity: 0;
-  transition: opacity 0.3s;
-}
-
-.message:hover .msg-actions { 
-  opacity: 1;
-}
-
-.msg-action {
-  width: 32px;
-  height: 32px;
-  border-radius: 8px;
-  border: 1px solid var(--glass-border);
-  background: var(--surface-2);
-  backdrop-filter: var(--glass-blur);
-  color: var(--text-tertiary);
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 0.8rem;
-  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-  pointer-events: auto;
-}
-
-.msg-action:hover {
-  background: var(--surface-3);
-  color: var(--text-primary);
-  transform: scale(1.15) rotate(5deg);
-  border-color: var(--primary);
-  box-shadow: 0 4px 16px rgba(139, 92, 246, 0.3);
-}
-
-/* Typing Indicator */
-.typing {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  animation: slideMsg 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-.typing-dots {
-  display: flex;
-  gap: 8px;
-  padding: 18px 24px;
-  background: var(--surface-1);
-  backdrop-filter: var(--glass-blur-heavy);
-  border: 1px solid rgba(139, 92, 246, 0.15);
-  border-radius: var(--radius-md);
-  box-shadow: 0 8px 32px rgba(139, 92, 246, 0.15);
-}
-
-.typing-dot {
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  animation: bounce 1.4s ease-in-out infinite;
-  box-shadow: 0 0 12px currentColor;
-}
-
-.typing-dot:nth-child(1) { 
-  background: var(--primary);
-  color: var(--primary);
-}
-
-.typing-dot:nth-child(2) { 
-  background: var(--secondary);
-  color: var(--secondary);
-  animation-delay: 0.2s;
-}
-
-.typing-dot:nth-child(3) { 
-  background: var(--accent);
-  color: var(--accent);
-  animation-delay: 0.4s;
-}
-
-@keyframes bounce {
-  0%, 60%, 100% { 
-    transform: translateY(0);
-    opacity: 0.4;
-  }
-  30% { 
-    transform: translateY(-16px);
-    opacity: 1;
-  }
-}
-
-/* ============================================
-   INPUT AREA - Floating Premium
-   ============================================ */
-.input-area {
-  padding: 20px 28px 28px;
-  background: linear-gradient(to top, var(--bg-deep) 60%, transparent);
-  flex-shrink: 0;
-  position: relative;
-}
-
-.input-container {
-  max-width: 950px;
-  margin: 0 auto;
-  background: var(--surface-2);
-  backdrop-filter: var(--glass-blur-heavy);
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-lg);
-  padding: 10px 10px 10px 24px;
-  display: flex;
-  align-items: flex-end;
-  gap: 14px;
-  transition: all 0.3s;
-  box-shadow: var(--shadow-lg);
-}
-
-.input-container:focus-within {
-  border-color: var(--primary);
-  box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.15), var(--shadow-glow);
-  transform: translateY(-2px);
-}
-
-.input-container textarea {
-  flex: 1;
-  background: transparent;
-  border: none;
-  outline: none;
-  color: var(--text-primary);
-  font-family: inherit;
-  font-size: 1rem;
-  padding: 14px 0;
-  resize: none;
-  max-height: 160px;
-  min-height: 28px;
-  line-height: 1.7;
-  font-weight: 500;
-}
-
-.input-container textarea::placeholder {
-  color: var(--text-tertiary);
-}
-
-.input-actions {
-  display: flex;
-  gap: 10px;
-  padding-bottom: 6px;
-}
-
-.input-btn {
-  width: 56px;
-  height: 56px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-  border: none;
-  font-size: 1.2rem;
-  pointer-events: auto;
-  position: relative;
-  overflow: hidden;
-}
-
-.input-btn::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(135deg, rgba(255,255,255,0.2), transparent);
-  opacity: 0;
-  transition: opacity 0.3s;
-}
-
-.input-btn:hover::before {
-  opacity: 1;
-}
-
-.voice-btn {
-  background: rgba(139, 92, 246, 0.15);
-  backdrop-filter: var(--glass-blur);
-  border: 1px solid rgba(236, 72, 153, 0.25);
-  color: var(--secondary);
-}
-
-.voice-btn:hover {
-  background: rgba(139, 92, 246, 0.25);
-  transform: scale(1.1) rotate(5deg);
-  box-shadow: 0 0 30px rgba(236, 72, 153, 0.4);
-}
-
-.voice-btn.listening {
-  background: var(--secondary);
-  color: white;
-  animation: micPulse 1.5s infinite;
-  box-shadow: 0 0 40px rgba(236, 72, 153, 0.6);
-}
-
-@keyframes micPulse {
-  0% { 
-    box-shadow: 0 0 0 0 rgba(236, 72, 153, 0.6);
-  }
-  70% { 
-    box-shadow: 0 0 0 24px rgba(236, 72, 153, 0);
-  }
-  100% { 
-    box-shadow: 0 0 0 0 rgba(236, 72, 153, 0);
-  }
-}
-
-.send-btn {
-  background: linear-gradient(135deg, var(--primary-glow), var(--secondary-glow));
-  color: white;
-  box-shadow: var(--shadow-glow);
-  min-width: 56px;
-  min-height: 56px;
-}
-
-.send-btn:hover:not(:disabled) {
-  transform: scale(1.1) rotate(-5deg);
-  box-shadow: var(--shadow-glow-intense);
-}
-
-.send-btn:disabled {
-  opacity: 0.4;
-  cursor: not-allowed;
-  transform: none !important;
-}
-
-.voice-status {
-  text-align: center;
-  font-size: 0.85rem;
-  color: var(--text-tertiary);
-  min-height: 28px;
-  margin-top: 10px;
-  font-weight: 500;
-}
-
-/* Scroll to Bottom */
-.scroll-bottom {
-  position: absolute;
-  bottom: 120px;
-  right: 28px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 14px 20px;
-  background: var(--surface-2);
-  backdrop-filter: var(--glass-blur-heavy);
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-full);
-  color: var(--text-secondary);
-  font-size: 0.9rem;
-  font-weight: 500;
-  cursor: pointer;
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(15px);
-  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-  z-index: 40;
-  pointer-events: auto;
-  box-shadow: var(--shadow-md);
-}
-
-.scroll-bottom.visible {
-  opacity: 1;
-  visibility: visible;
-  transform: translateY(0);
-}
-
-.scroll-bottom:hover {
-  background: var(--surface-3);
-  border-color: var(--primary);
-  transform: translateY(-3px);
-  box-shadow: var(--shadow-glow);
-}
-
-/* Crisis Button */
-.crisis-btn {
-  position: fixed;
-  bottom: 120px;
-  left: 24px;
-  width: 64px;
-  height: 64px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, var(--error), #dc2626);
-  color: white;
-  border: none;
-  cursor: pointer;
-  font-size: 1.6rem;
-  box-shadow: 0 8px 40px rgba(248, 113, 113, 0.5);
-  z-index: 100;
-  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-  pointer-events: auto;
-  animation: crisisFloat 3s ease-in-out infinite;
-  position: relative;
-}
-
-.crisis-btn:hover {
-  transform: scale(1.15);
-  box-shadow: 0 12px 50px rgba(248, 113, 113, 0.7);
-}
-
-.crisis-pulse {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  background: var(--error);
-  opacity: 0.5;
-  animation: crisisPulse 2s ease-out infinite;
-}
-
-@keyframes crisisPulse {
-  0% {
-    transform: scale(1);
-    opacity: 0.5;
-  }
-  70% {
-    transform: scale(1.8);
-    opacity: 0;
-  }
-  100% {
-    transform: scale(1.8);
-    opacity: 0;
-  }
-}
-
-@keyframes crisisFloat {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
-}
-
-/* ============================================
-   MODALS - Premium Glass Overlays
-   ============================================ */
-.modal-backdrop {
-  position: fixed;
-  inset: 0;
-  background: rgba(3, 0, 20, 0.85);
-  backdrop-filter: blur(16px);
-  z-index: 500;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  opacity: 0;
-  visibility: hidden;
-  transition: all 0.4s;
-}
-
-.modal-backdrop.active {
-  opacity: 1;
-  visibility: visible;
-}
-
-.modal {
-  background: var(--surface-1);
-  backdrop-filter: var(--glass-blur-heavy);
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-xl);
-  padding: 36px;
-  max-width: 90vw;
-  max-height: 90vh;
-  overflow-y: auto;
-  transform: scale(0.9) translateY(20px);
-  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-  width: 100%;
-  box-shadow: var(--shadow-lg);
-}
-
-.modal-backdrop.active .modal {
-  transform: scale(1) translateY(0);
-}
-
-.modal-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 28px;
-  padding-bottom: 20px;
-  border-bottom: 1px solid var(--glass-border);
-}
-
-.modal-title {
-  font-size: 1.4rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-}
-
-.modal-close {
-  width: 36px;
-  height: 36px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--surface-2);
-  backdrop-filter: var(--glass-blur);
-  border: 1px solid var(--glass-border);
-  color: var(--text-tertiary);
-  cursor: pointer;
-  border-radius: var(--radius-sm);
-  font-size: 1.6rem;
-  transition: all 0.3s;
-  pointer-events: auto;
-}
-
-.modal-close:hover {
-  background: var(--surface-3);
-  color: var(--text-primary);
-  transform: rotate(90deg) scale(1.1);
-}
-
-/* Mood Scale */
-.mood-scale {
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
-  margin: 28px 0;
-  flex-wrap: wrap;
-}
-
-.mood-btn {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-  padding: 16px;
-  background: var(--surface-2);
-  backdrop-filter: var(--glass-blur);
-  border: 2px solid var(--glass-border);
-  border-radius: var(--radius-md);
-  cursor: pointer;
-  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-  min-width: 60px;
-  pointer-events: auto;
-  position: relative;
-  overflow: hidden;
-}
-
-.mood-btn::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(135deg, var(--primary), var(--secondary));
-  opacity: 0;
-  transition: opacity 0.3s;
-}
-
-.mood-btn:hover {
-  border-color: var(--primary);
-  transform: translateY(-4px) scale(1.05);
-  box-shadow: 0 8px 24px rgba(139, 92, 246, 0.3);
-}
-
-.mood-btn:hover::before {
-  opacity: 0.1;
-}
-
-.mood-btn.selected {
-  border-color: var(--primary);
-  background: rgba(139, 92, 246, 0.25);
-  box-shadow: 0 0 40px rgba(139, 92, 246, 0.5);
-  transform: translateY(-2px);
-}
-
-.mood-btn .mood-emoji {
-  font-size: 1.8rem;
-  position: relative;
-  z-index: 1;
-}
-
-.mood-btn .mood-label {
-  font-size: 0.75rem;
-  color: var(--text-tertiary);
-  font-weight: 600;
-  position: relative;
-  z-index: 1;
-}
-
-.mood-notes {
-  width: 100%;
-  padding: 16px;
-  background: var(--surface-2);
-  backdrop-filter: var(--glass-blur);
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-md);
-  color: var(--text-primary);
-  font-family: inherit;
-  font-size: 0.95rem;
-  resize: vertical;
-  min-height: 100px;
-  margin-bottom: 20px;
-  transition: all 0.3s;
-}
-
-.mood-notes:focus {
-  border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.15);
-  outline: none;
-}
-
-.mood-calendar {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: 6px;
-  margin-top: 12px;
-}
-
-.mood-day-label {
-  text-align: center;
-  font-size: 0.7rem;
-  color: var(--text-tertiary);
-  padding: 6px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-}
-
-.mood-day {
-  aspect-ratio: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 8px;
-  font-size: 0.8rem;
-  font-weight: 600;
-  cursor: default;
-  background: var(--surface-3);
-  color: var(--text-secondary);
-  transition: all 0.3s;
-}
-
-.mood-day:hover {
-  transform: scale(1.1);
-}
-
-.mood-level-1 { background: rgba(239, 68, 68, 0.35); color: var(--error); }
-.mood-level-2 { background: rgba(245, 158, 11, 0.35); color: var(--warning); }
-.mood-level-3 { background: rgba(234, 179, 8, 0.35); color: #ca8a04; }
-.mood-level-4 { background: rgba(34, 197, 94, 0.35); color: var(--success); }
-.mood-level-5 { background: rgba(16, 185, 129, 0.35); color: #059669; }
-
-/* Crisis Resources */
-.crisis-resources {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.crisis-resource {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 16px;
-  background: var(--surface-2);
-  backdrop-filter: var(--glass-blur);
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-md);
-  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-.crisis-resource:hover {
-  border-color: var(--error);
-  transform: translateX(6px);
-  box-shadow: 0 8px 24px rgba(248, 113, 113, 0.2);
-}
-
-.crisis-resource .crisis-icon {
-  width: 48px;
-  height: 48px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--surface-3);
-  border-radius: var(--radius-sm);
-  font-size: 1.4rem;
-  flex-shrink: 0;
-}
-
-.crisis-resource .crisis-info { flex: 1; }
-
-.crisis-resource .crisis-name {
-  font-weight: 700;
-  font-size: 0.95rem;
-  margin-bottom: 2px;
-}
-
-.crisis-resource .crisis-number {
-  font-size: 1.25rem;
-  font-weight: 800;
-  color: var(--error);
-  letter-spacing: -0.02em;
-}
-
-.crisis-resource .crisis-desc {
-  font-size: 0.75rem;
-  color: var(--text-tertiary);
-  margin-top: 2px;
-}
-
-.crisis-resource .crisis-call {
-  width: 48px;
-  height: 48px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: linear-gradient(135deg, var(--error), #dc2626);
-  color: white;
-  border-radius: 50%;
-  text-decoration: none;
-  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-  flex-shrink: 0;
-  box-shadow: 0 4px 20px rgba(248, 113, 113, 0.4);
-}
-
-.crisis-resource .crisis-call:hover {
-  transform: scale(1.2) rotate(10deg);
-  box-shadow: 0 8px 32px rgba(248, 113, 113, 0.6);
-}
-
-/* Toast Notifications */
-.toast-container {
-  position: fixed;
-  bottom: 28px;
-  right: 28px;
-  z-index: 800;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  max-width: 90vw;
-}
-
-.toast {
-  background: var(--surface-2);
-  backdrop-filter: var(--glass-blur-heavy);
-  border: 1px solid var(--glass-border);
-  border-left: 4px solid;
-  border-radius: var(--radius-md);
-  padding: 18px 24px;
-  box-shadow: var(--shadow-lg);
-  animation: toastIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-  max-width: 380px;
-  font-weight: 500;
-}
-
-@keyframes toastIn {
-  from {
-    opacity: 0;
-    transform: translateX(100%) scale(0.9);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0) scale(1);
-  }
-}
-
-.toast-success { border-left-color: var(--success); }
-.toast-error { border-left-color: var(--error); }
-.toast-info { border-left-color: var(--info); }
-.toast-warning { border-left-color: var(--warning); }
-
-/* Voice Dialog */
-.voice-dialog {
-  position: fixed;
-  inset: 0;
-  background: rgba(3, 0, 20, 0.95);
-  backdrop-filter: blur(24px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 600;
-  animation: fadeUp 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-.voice-dialog-content {
-  background: var(--surface-1);
-  backdrop-filter: var(--glass-blur-heavy);
-  border: 2px solid var(--secondary);
-  border-radius: var(--radius-xl);
-  padding: 36px;
-  max-width: 90vw;
-  width: 450px;
-  box-shadow: var(--shadow-lg), 0 0 60px rgba(236, 72, 153, 0.3);
-}
-
-.voice-dialog-content h3 {
-  color: var(--text-primary);
-  margin-bottom: 20px;
-  font-size: 1.4rem;
-  font-weight: 700;
-}
-
-.voice-dialog-content input {
-  width: 100%;
-  padding: 18px;
-  border-radius: var(--radius-md);
-  background: var(--surface-2);
-  backdrop-filter: var(--glass-blur);
-  color: white;
-  border: 1px solid var(--glass-border);
-  font-size: 1.1rem;
-  margin-bottom: 16px;
-  font-family: inherit;
-  transition: all 0.3s;
-}
-
-.voice-dialog-content input:focus {
-  border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.15);
-  outline: none;
-}
-
-/* Sidebar Overlay */
-.sidebar-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.7);
-  backdrop-filter: blur(8px);
-  z-index: 15;
-  opacity: 0;
-  visibility: hidden;
-  transition: all 0.4s;
-  pointer-events: none;
-}
-
-.sidebar-overlay.active {
-  opacity: 1;
-  visibility: visible;
-  pointer-events: auto;
-}
-
-/* ============================================
-   RESPONSIVE - Mobile Excellence
-   ============================================ */
-@media (max-width: 768px) {
-  .sidebar {
-    position: fixed;
-    left: 0;
-    top: 0;
-    bottom: 0;
-    transform: translateX(-100%);
-    z-index: 500;
-    box-shadow: 4px 0 60px rgba(0, 0, 0, 0.8);
-    pointer-events: none;
-    transition: transform 0.4s, pointer-events 0s 0.4s;
-    width: 320px;
-  }
-
-  .sidebar.open {
-    transform: translateX(0);
-    pointer-events: auto;
-    transition: transform 0.4s, pointer-events 0s 0s;
-  }
-
-  .sidebar-close { display: flex !important; }
-  .menu-toggle { display: flex !important; }
-
-  .welcome-title { font-size: 2.8rem; }
-  .welcome-icon { width: 120px; height: 120px; font-size: 3.5rem; }
-  .welcome-quote { padding: 20px 28px; font-size: 1.05rem; }
-
-  .message { max-width: 92%; }
-  .messages { padding: 20px; }
-  .input-area { padding: 16px 20px 24px; }
-
-  .crisis-btn {
-    width: 56px;
-    height: 56px;
-    font-size: 1.4rem;
-    bottom: 100px;
-    left: 16px;
-  }
-
-  .modal { padding: 24px; }
-  .mood-scale { flex-wrap: wrap; justify-content: center; }
-  .mood-btn { min-width: 60px; flex: 0 1 auto; }
-  .suggestions { flex-direction: column; align-items: center; }
-  .suggestion-btn { width: 100%; max-width: 300px; }
-
-  .chat-header { padding: 0 20px; }
-  .memory-stats { grid-template-columns: 1fr 1fr; }
-}
-
-@media (max-width: 480px) {
-  .welcome-title { font-size: 2.2rem; }
-  .welcome-subtitle { font-size: 1.1rem; }
-  .input-btn { width: 48px; height: 48px; font-size: 1rem; }
-  .input-container textarea { font-size: 0.95rem; }
-  .memory-stats { grid-template-columns: 1fr 1fr; }
-}
-
-/* Reduced Motion */
-@media (prefers-reduced-motion: reduce) {
-  * {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
-  .welcome-icon { animation: none !important; }
-  .crisis-btn { animation: none !important; }
-  .aurora-layer { animation: none !important; }
-}
-
-/* ============================================
-   CONTENT STYLING - Proverbs & Crisis
-   ============================================ */
-.proverb-box {
-  background: rgba(139, 92, 246, 0.1);
-  backdrop-filter: var(--glass-blur);
-  border-left: 4px solid var(--primary);
-  padding: 16px 20px;
-  margin: 14px 0;
-  border-radius: var(--radius-sm);
-  display: block;
-  width: 100%;
-  position: relative;
-  overflow: hidden;
-}
-
-.proverb-box::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: linear-gradient(135deg, rgba(139, 92, 246, 0.05), transparent);
-  pointer-events: none;
-}
-
-.proverb-box .proverb-text {
-  font-style: italic;
-  color: var(--text-secondary);
-  font-size: 1.1rem;
-  font-weight: 500;
-  position: relative;
-  z-index: 1;
-}
-
-.proverb-box .proverb-meaning {
-  color: var(--text-tertiary);
-  font-size: 0.9rem;
-  margin-top: 6px;
-  position: relative;
-  z-index: 1;
-}
-
-.crisis-box {
-  background: rgba(239, 68, 68, 0.15);
-  backdrop-filter: var(--glass-blur);
-  border-left: 4px solid var(--error);
-  padding: 14px 18px;
-  margin: 10px 0;
-  border-radius: var(--radius-sm);
-  font-weight: 700;
-  color: var(--error);
-  box-shadow: 0 0 20px rgba(248, 113, 113, 0.2);
-}
-
-.msg-bubble h1, .msg-bubble h2, .msg-bubble h3 {
-  font-family: 'Space Grotesk', sans-serif;
-  margin: 8px 0 12px 0;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-}
-
-.msg-bubble p {
-  margin: 8px 0;
-  line-height: 1.8;
-}
-
-.msg-bubble ul {
-  margin: 10px 0 14px 24px;
-  line-height: 1.9;
-}
-
-.msg-bubble strong {
-  color: var(--secondary);
-  font-weight: 700;
-}
-
-.msg-bubble em {
-  color: var(--text-tertiary);
-  font-style: italic;
-}
+:root{
+  --bg:#08051a;--panel:#120d2b;--line:rgba(166,111,255,.22);
+  --purple:#8d38ff;--pink:#e44cff;--lav:#c6a5ff;--text:#f7f2ff;--muted:#b3a3cf;
+  --green:#45d99a;--amber:#ffb85c;--red:#ff5c7a;--radius:20px;--sb-w:250px;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{
+  color:var(--text);background:
+  radial-gradient(ellipse at 75% -15%,rgba(104,48,201,.27),transparent 43%),
+  radial-gradient(ellipse at 5% 95%,rgba(91,30,155,.16),transparent 38%),var(--bg);
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  overflow:hidden;font-size:15px;
+}
+button,textarea,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+*{scrollbar-width:thin;scrollbar-color:rgba(166,111,255,.55) transparent}
+*::-webkit-scrollbar{width:8px;height:8px}
+*::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#e44cff,#5725bd);border-radius:10px}
+:focus-visible{outline:2px solid var(--pink);outline-offset:2px;border-radius:6px}
+
+.app{height:100dvh;display:grid;grid-template-columns:var(--sb-w) minmax(0,1fr);gap:12px;padding:12px}
+.app.left-hidden{grid-template-columns:minmax(0,1fr)}
+.app.left-hidden .sidebar{display:none}
+
+.sidebar{border:1px solid var(--line);background:rgba(16,10,39,.9);border-radius:var(--radius);padding:18px 13px;display:flex;flex-direction:column;gap:12px;overflow:auto;min-height:0}
+.brand{text-align:center;padding:4px 8px 8px}
+.brand-mark{width:56px;height:56px;margin:0 auto 8px;border-radius:18px 18px 18px 6px;display:grid;place-items:center;background:linear-gradient(145deg,#ff73df,#a23cff 55%,#5520c9);border:1px solid #ffffff55;box-shadow:0 0 32px #c143ff66;font-size:38px;font-weight:950;letter-spacing:-5px}
+.brand-name{font-size:22px;font-weight:900;letter-spacing:2px}
+.brand-tag{font-size:11px;color:var(--lav);margin-top:4px}
+.new-chat{border:0;border-radius:12px;padding:11px;background:linear-gradient(100deg,var(--purple),#5419b6);font-weight:750}
+.new-chat:hover{filter:brightness(1.1)}
+.nav-label{font-size:9px;color:#a895c4;letter-spacing:1.5px;font-weight:850;padding:0 10px 4px}
+.nav{display:grid;gap:4px}
+.nav-item{border:0;background:transparent;color:#d8cbea;border-radius:11px;padding:10px;text-align:left;display:flex;align-items:center;gap:10px;font-size:12px;transition:background .15s}
+.nav-item span{width:20px;text-align:center;font-size:16px}
+.nav-item.active{background:#7834d64a;box-shadow:inset 3px 0 var(--pink);color:white}
+.nav-item:hover{background:#ffffff0c}
+.side-bottom{margin-top:auto;padding-top:12px}
+.country{border:1px solid var(--line);border-radius:12px;padding:10px;color:var(--muted);font-size:11px}
+.country strong{display:block;color:white}
+.privacy{text-align:center;color:#9d8cb5;font-size:9px;margin-top:10px}
+.conv-list{display:grid;gap:2px;margin-top:4px;max-height:180px;overflow:auto}
+.conv-item{border:0;background:transparent;color:#b8a8d2;border-radius:8px;padding:7px 9px;text-align:left;font-size:11px;display:flex;justify-content:space-between;gap:6px;align-items:center;overflow:hidden}
+.conv-item:hover{background:#ffffff0c;color:white}
+.conv-item.active{background:#7834d62e;color:white}
+.conv-item .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.sidebar-backdrop{position:fixed;inset:0;z-index:15;background:rgba(0,0,0,.5);display:none}
+@media(max-width:900px){.app:not(.left-hidden) .sidebar-backdrop{display:block}}
+
+.main{min-width:0;min-height:0;display:flex;flex-direction:column;overflow:hidden;position:relative}
+.chat-shell{flex:1;min-height:0;border:1px solid var(--line);background:rgba(16,10,39,.88);border-radius:var(--radius);display:flex;flex-direction:column;overflow:hidden}
+.chat-head{display:flex;align-items:center;gap:12px;padding:0 14px;height:52px;border-bottom:1px solid var(--line);flex:none}
+.assistant-status{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
+.status-mark{width:30px;height:30px;flex:none;border-radius:11px 11px 11px 4px;display:grid;place-items:center;background:linear-gradient(145deg,var(--pink),var(--purple));font-weight:900}
+.assistant-status strong{display:block;font-size:12px}
+.assistant-status small{color:var(--green);font-size:10px}
+.head-tools{display:flex;gap:6px}
+.icon-btn{border:1px solid var(--line);background:#ffffff08;border-radius:10px;width:36px;height:36px;display:grid;place-items:center;transition:background .15s}
+.icon-btn:hover{background:#ffffff16}
+
+.messages{width:100%;padding:22px clamp(12px,3vw,32px);min-height:0;flex:1;overflow-y:auto;scroll-behavior:smooth}
+.day-label{text-align:center;color:#a294bc;font-size:10px;margin:2px 0 22px}
+.message{max-width:820px;margin:0 auto 20px;line-height:1.75;font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere;position:relative}
+.message.ai{color:#f1eafa;padding:0 2px}
+.message.ai .message-meta{color:#b39fdd;font-size:10px;margin-top:7px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.message.user{width:fit-content;max-width:min(78%,680px);margin-right:max(0px,calc((100% - 820px)/2));margin-left:auto;padding:11px 15px;border-radius:17px 17px 5px 17px;background:linear-gradient(110deg,#782ce9,#5520c9);font-size:14px}
+.message.user .message-meta{display:block;text-align:right;color:#e2ceff99;font-size:9px;margin-top:5px}
+.msg-actions{display:inline-flex;gap:4px;margin-left:auto}
+.msg-actions button{border:1px solid var(--line);background:transparent;border-radius:7px;padding:2px 7px;font-size:9px;color:#c7b3ea}
+.msg-actions button:hover{background:#ffffff10;color:white}
+.thinking{max-width:820px;margin:0 auto 18px;color:#c7b3ea;font-size:11px;display:flex;align-items:center;gap:9px}
+.thinking-dots{display:flex;gap:4px}
+.thinking-dots i{width:5px;height:5px;border-radius:50%;background:#bd8dff;animation:pulse 1s infinite alternate}
+.thinking-dots i:nth-child(2){animation-delay:.2s}
+.thinking-dots i:nth-child(3){animation-delay:.4s}
+@keyframes pulse{to{opacity:.25;transform:translateY(-3px)}}
+.cursor::after{content:'▍';animation:blink 1s steps(2) infinite;color:var(--pink)}
+@keyframes blink{50%{opacity:0}}
+
+.composer-wrap{flex:none;padding:10px max(14px,calc((100% - 768px)/2)) calc(10px + env(safe-area-inset-bottom));background:linear-gradient(180deg,transparent,#100a29 22%);position:relative}
+.suggestions{display:flex;gap:7px;overflow-x:auto;padding:0 1px 8px;scrollbar-width:none}
+.suggestions::-webkit-scrollbar{display:none}
+.suggestion{flex:0 0 auto;white-space:nowrap;border:1px solid #a66fff35;background:#7a42c51b;color:#d9c8f2;border-radius:30px;padding:6px 11px;font-size:10px;transition:background .15s}
+.suggestion:hover{background:#8c4be13d}
+.composer{display:grid;grid-template-columns:40px minmax(0,1fr) 40px 40px;grid-template-rows:auto auto;align-items:center;gap:6px;padding:10px;border:1px solid #9a51ef;border-radius:22px;background:#09061b;transition:border-color .2s}
+.composer:focus-within{border-color:var(--pink)}
+.composer textarea{grid-column:1/-1;grid-row:1;min-height:38px;max-height:min(120px,25dvh);width:100%;resize:none;outline:0;border:0;background:transparent;padding:8px 5px;font-size:13px;line-height:1.5}
+.attach,.mic,.send{width:40px;height:40px;border:0;border-radius:50%;display:grid;place-items:center;transition:background .15s,transform .1s}
+.attach{grid-column:1;grid-row:2;background:#ffffff0b}
+.attach:hover{background:#ffffff1c}
+.mic{grid-column:3;grid-row:2;background:transparent;font-size:17px}
+.mic.recording{background:#ff4d6d33;color:#ff8fa3;animation:recPulse 1s infinite}
+@keyframes recPulse{50%{box-shadow:0 0 0 6px #ff4d6d22}}
+.send{grid-column:4;grid-row:2;display:none;background:linear-gradient(145deg,#a33dff,#6421df);font-size:19px}
+.send:active{transform:scale(.94)}
+.composer.has-text .send{display:grid}
+.composer.busy .send{display:grid;background:#ff4d6d88}
+.composer-foot{display:flex;justify-content:space-between;padding:6px 3px 0;color:#a294bc;font-size:9px;gap:10px}
+.privacy-state{color:#70dca8;flex:none}
+.spectrum{height:19px;width:116px;display:none;align-items:center;gap:2px}
+.spectrum.active{display:flex}
+.spectrum i{display:block;width:3px;min-height:3px;height:4px;border-radius:4px;background:linear-gradient(0deg,#8c3dff,#ed64e8);transition:height 65ms linear}
+.record-label{color:#ff8fb9;display:none}
+.record-label.active{display:inline}
+.voice-state{display:flex;align-items:center;gap:8px;min-width:0}
+
+.v9page{flex:1;min-height:0;overflow:auto;padding:clamp(16px,4vw,38px);border:1px solid var(--line);border-radius:20px;background:#100b26;max-width:1100px;width:100%;margin-inline:auto}
+.v9page[hidden],.chat-shell[hidden]{display:none!important}
+.v9page h1{font-size:clamp(24px,4vw,36px);margin:6px 0}
+.v9page h2{font-size:18px;margin:0 0 8px}
+.v9page p{color:var(--muted);line-height:1.6;font-size:13px}
+.v9grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:22px 0}
+.v9tile{padding:18px;border:1px solid var(--line);border-radius:17px;background:#ffffff08;text-align:left;min-height:120px;transition:border-color .2s,background .2s}
+.v9tile:hover{border-color:var(--purple);background:#8d38ff19}
+.v9tile b{display:block;font-size:24px;margin-bottom:10px}
+.v9tile strong{display:block}
+.v9tile small{display:block;color:var(--muted);margin-top:5px}
+.v9section{padding:18px;border:1px solid var(--line);border-radius:17px;background:#ffffff08;margin:12px 0}
+.v9hero{padding:22px;border-radius:20px;background:linear-gradient(130deg,#5729a5,#a137b8);margin-top:18px}
+.v9hero p{color:#eee0ff}
+.v9hero button{border:0;border-radius:12px;padding:12px 16px;background:#a34aff;color:white;margin-top:10px}
+.v9moods{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
+.v9moods button{border:1px solid var(--line);border-radius:12px;padding:12px;background:#ffffff08;font-size:23px;transition:transform .15s}
+.v9moods button:hover{transform:scale(1.08)}
+.v9moods button[aria-pressed=true]{border-color:#b87aff;background:#8d38ff45}
+.v9page input,.v9page textarea,.v9page select{background:#ffffff08;border:1px solid var(--line);border-radius:10px;padding:12px;max-width:100%;outline:0}
+.v9page label{display:block;margin:12px 0}
+.v9note{font-size:11px;color:var(--muted)}
+.v9badge{display:inline-block;padding:2px 8px;border-radius:10px;font-size:10px;font-weight:700;background:#8d38ff33;color:#d8c5ff;border:1px solid #b17aff55}
+.v9badge.ok{background:#45d99a22;color:#45d99a;border-color:#45d99a55}
+.v9badge.warn{background:#ffb85c22;color:#ffb85c;border-color:#ffb85c55}
+.v9badge.bad{background:#ff4d6d33;color:#ff6b8a;border-color:#ff4d6d88}
+.v9entry{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#ffffff08;margin:6px 0;font-size:12px;position:relative}
+.v9entry small{color:var(--muted);font-size:10px}
+.v9entry .del{position:absolute;top:6px;right:8px;border:0;background:transparent;color:#ff6b8a;font-size:11px}
+.v9empty{text-align:center;padding:24px;color:var(--muted);font-size:12px}
+.v9chart{display:flex;align-items:end;gap:4px;height:120px;margin:12px 0;padding:8px;border:1px solid var(--line);border-radius:12px;background:#ffffff05}
+.v9chart-bar{flex:1;background:linear-gradient(180deg,#e44cff,#5725bd);border-radius:4px 4px 0 0;min-height:2px;position:relative}
+.v9stat{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0}
+.v9stat div{flex:1;min-width:100px;padding:12px;border:1px solid var(--line);border-radius:12px;background:#ffffff05}
+.v9stat strong{display:block;font-size:20px}
+.v9stat small{color:var(--muted);font-size:10px}
+.v9breath{width:220px;height:220px;border-radius:50%;margin:20px auto;background:radial-gradient(circle at 35% 30%,#f5d5ff,#b967ff 35%,#702be1 65%,#251052);box-shadow:0 0 65px #a83aff66;display:grid;place-items:center;font-size:20px;font-weight:800;transition:transform 4s ease-in-out;text-align:center;line-height:1.3}
+.v9breath.inhale{transform:scale(1.25)}
+.v9breath.exhale{transform:scale(.85)}
+.v9breath small{display:block;font-size:11px;font-weight:500;opacity:.8;margin-top:6px}
+.v9crisis{background:linear-gradient(130deg,#5a1226,#8a1f3a);border-color:#ff4d6d88}
+.v9crisis a{color:#ffd6de;font-weight:800;text-decoration:none;border-bottom:1px dashed #ffd6de88}
+.v9prompt{font-style:italic;color:var(--lav);margin:8px 0;padding:10px;border-left:3px solid var(--pink);background:#ffffff06;border-radius:0 10px 10px 0}
+.v9consent{position:fixed;inset:0;z-index:500;display:grid;place-items:center;background:rgba(5,2,15,.94);backdrop-filter:blur(8px);padding:20px}
+.v9consent[hidden]{display:none}
+
+.toast{position:fixed;left:50%;bottom:135px;transform:translateX(-50%);padding:10px 14px;background:#24153e;border:1px solid #b27aff77;border-radius:12px;color:#f6eaff;font-size:11px;z-index:300;display:none;max-width:90vw;text-align:center}
+.toast.show{display:block}
+.toast.error{background:#3a0f1c;border-color:#ff4d6d88;color:#ffd6de}
+.toast.ok{background:#0f2a1e;border-color:#45d99a88;color:#c8ffe4}
+
+.modal{position:fixed;inset:0;z-index:400;display:grid;place-items:center;background:rgba(5,2,15,.85);backdrop-filter:blur(8px);padding:20px}
+.modal[hidden]{display:none}
+.modal-card{width:min(100%,480px);padding:24px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(180deg,#1a1240,#0b0718);max-height:90dvh;overflow:auto}
+.modal-card h2{margin:0 0 10px;font-size:20px}
+.modal-card p{color:var(--muted);line-height:1.7;font-size:13px}
+.modal-card button{border:0;border-radius:10px;padding:11px 18px;cursor:pointer;font-size:13px;font-weight:700}
+.modal-card .primary{background:var(--purple);color:white}
+.modal-card .ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}
+.modal-actions{display:flex;justify-content:space-between;gap:10px;margin-top:14px}
+
+.risk-pill{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:10px;font-size:9px;font-weight:700;vertical-align:middle}
+.risk-0{background:#45d99a22;color:#45d99a}
+.risk-1{background:#ffb85c22;color:#ffb85c}
+.risk-2{background:#ff8c4222;color:#ff8c42}
+.risk-3{background:#ff4d6d33;color:#ff6b8a;animation:riskPulse 1.4s infinite}
+@keyframes riskPulse{50%{box-shadow:0 0 12px #ff4d6daa}}
+
+@media(max-width:900px){
+  .app{display:block;position:relative;padding:6px}
+  .main{height:100%}
+  .sidebar{position:fixed;z-index:20;top:6px;bottom:6px;left:6px;width:min(300px,85vw);display:flex}
+  .app.left-hidden .sidebar{display:none}
+  #v9menu{display:grid!important}
+  .chat-head #toggleLeft{display:none}
+  .messages{padding:14px 12px 18px}
+  .message.user{max-width:90%}
+  .composer-wrap{padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
+  .composer textarea{font-size:16px}
+}
+@media(min-width:901px){.sidebar-backdrop{display:none!important}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}.v9breath{transition:none!important}}
 </style>
 </head>
 <body>
-<!-- Aurora Background -->
-<div class="aurora-bg" aria-hidden="true">
-  <div class="aurora-layer aurora-layer-1"></div>
-  <div class="aurora-layer aurora-layer-2"></div>
-  <div class="aurora-layer aurora-layer-3"></div>
-</div>
-<div class="stars" id="stars" aria-hidden="true"></div>
-<div class="sidebar-overlay" id="sidebarOverlay"></div>
-
-<div class="app">
-  <aside class="sidebar" id="sidebar">
-    <div class="sidebar-header">
-      <div class="logo">
-        <div class="logo-icon">
-          <img src="tyaza-logo.png" alt="TYAZA" onerror="this.style.display='none'; this.innerHTML='🧠'">
-        </div>
-        <div class="logo-text">
-          <div class="title">TYAZA</div>
-          <div class="subtitle">Umuvugizi w'Umutima</div>
-        </div>
-      </div>
-      <button class="sidebar-close" id="sidebarClose"><i class="fas fa-times"></i></button>
+<div class="app" id="app">
+  <aside class="sidebar" aria-label="Urutonde">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">T</div>
+      <div><div class="brand-name">TYAZA</div><div class="brand-tag">Igisubizo kindimo</div></div>
     </div>
-    <div class="sidebar-content">
-      <button class="new-chat-btn" id="newChatBtn">✨ Ikiganiro Gishya</button>
-      
-      <div>
-        <div class="sidebar-section-title">Uko wumva</div>
-        <div class="settings-card">
-          <div class="mood-quick" id="moodQuick">
-            <button class="mood-btn-small" data-mood="1" title="Byacye">😢</button>
-            <button class="mood-btn-small" data-mood="2" title="Ntacyo">😔</button>
-            <button class="mood-btn-small" data-mood="3" title="Harinkomeye">😐</button>
-            <button class="mood-btn-small" data-mood="4" title="Ni meza">🙂</button>
-            <button class="mood-btn-small" data-mood="5" title="Neza cyane">😊</button>
-          </div>
-          <button class="btn btn-secondary btn-block btn-sm" style="margin-top:10px;" id="openMoodModal">
-            <i class="fas fa-chart-line"></i> Reba imimerere
-          </button>
-        </div>
-      </div>
-
-      <div>
-        <div class="sidebar-section-title">🧠 Memory Engine</div>
-        <div class="settings-card" id="memoryStats">
-          <div class="memory-stats">
-            <div class="memory-stat">
-              <div class="stat-value" id="statSessions">0</div>
-              <div class="stat-label">Ibikorwa</div>
-            </div>
-            <div class="memory-stat">
-              <div class="stat-value" id="statMoods">0</div>
-              <div class="stat-label">Mood Entries</div>
-            </div>
-            <div class="memory-stat">
-              <div class="stat-value" id="statActiveDays">0</div>
-              <div class="stat-label">Iminsi ikora</div>
-            </div>
-            <div class="memory-stat">
-              <div class="stat-value" id="statRiskLevel">✅</div>
-              <div class="stat-label">Ibyago</div>
-            </div>
-          </div>
-          <button class="btn btn-secondary btn-block btn-sm" style="margin-top:10px;" id="viewProfileBtn">
-            <i class="fas fa-user"></i> Reba User Profile
-          </button>
-        </div>
-      </div>
-
-      <div>
-        <div class="sidebar-section-title">Amajwi</div>
-        <div class="settings-card">
-          <button class="btn btn-secondary btn-block" id="micTestBtn">🎤 Gerageza mikorofoni</button>
-          <div class="settings-row" style="margin-top:10px;">
-            <label class="settings-label" for="voiceSelect">Ijwi</label>
-            <select class="select" id="voiceSelect">
-              <option value="Google UK English Female">Umugore (UK)</option>
-              <option value="Google UK English Male">Umugabo (UK)</option>
-              <option value="Samantha">Samantha</option>
-            </select>
-          </div>
-          <div class="voice-controls">
-            <div class="voice-control-item">
-              <div class="voice-control-label">
-                <span>Umuvuduko</span>
-                <span class="voice-control-value" id="rateValue">0.9</span>
-              </div>
-              <input type="range" class="slider" id="rateSlider" min="0.5" max="1.5" step="0.05" value="0.9">
-            </div>
-            <div class="voice-control-item">
-              <div class="voice-control-label">
-                <span>Ibarura</span>
-                <span class="voice-control-value" id="pitchValue">1.0</span>
-              </div>
-              <input type="range" class="slider" id="pitchSlider" min="0.5" max="2" step="0.05" value="1.0">
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div style="flex:1;">
-        <div class="sidebar-section-title" style="display:flex; justify-content:space-between;">
-          <span>📜 Amateka</span>
-          <button class="btn btn-ghost btn-sm" id="clearHistoryBtn">Hanagura</button>
-        </div>
-        <div class="history-list" id="historyList">
-          <div class="history-empty">
-            <i class="fas fa-history"></i>
-            <span>Nta mateka</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="info-card">
-        <div class="info-card-title">
-          <img src="tyaza-logo.png" alt="KIVURA LABS" onerror="this.style.display='none'; this.innerHTML='🧠'">
-          KIVURA LABS
-        </div>
-        <div style="font-weight:700;color:var(--secondary);">"Healthy citizens, wealthy nation"</div>
-        <div style="font-size:0.75rem;margin-top:10px;color:var(--text-tertiary);">Yves HIRWA TUYISHIME - CEO & Founder</div>
-        <div style="font-size:0.7rem;color:var(--text-muted);margin-top:6px;">© 2026 Kivura Labs · Rwanda</div>
-        <div style="font-size:0.65rem;color:var(--text-muted);margin-top:6px;">TYAZA — Ubwenge bukumva, bufasha, kandi burengera buri Munyarwanda.</div>
-      </div>
+    <button class="new-chat" id="newChat">＋ Ikiganiro gishya</button>
+    <div class="nav-label">AHABANZA</div>
+    <nav class="nav" role="navigation">
+      <button class="nav-item active" data-page="home"><span aria-hidden="true">⌂</span>Ahabanza</button>
+      <button class="nav-item" data-page="chat"><span aria-hidden="true">◉</span>Ganira na TYAZA</button>
+      <button class="nav-item" data-page="history"><span aria-hidden="true">⏱</span>Amateka</button>
+      <button class="nav-item" data-page="wellness"><span aria-hidden="true">♡</span>Ubuzima bwanjye</button>
+      <button class="nav-item" data-page="journal"><span aria-hidden="true">✎</span>Ikiganiro cyawe</button>
+      <button class="nav-item" data-page="breathe"><span aria-hidden="true">◯</span>Guhumeka</button>
+      <button class="nav-item" data-page="help"><span aria-hidden="true">✚</span>Shaka ubufasha</button>
+      <button class="nav-item" data-page="settings"><span aria-hidden="true">⚙</span>Igenzura</button>
+    </nav>
+    <div class="nav-label" id="convLabel" hidden>IBIGANIRO</div>
+    <div class="conv-list" id="convList"></div>
+    <div class="side-bottom">
+      <div class="country">🇷🇼 <strong>Rwanda</strong>Twese hamwe dushobore.</div>
+      <div class="privacy">Ibanga ryawe ni ingenzi.</div>
     </div>
   </aside>
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
 
-  <main class="chat-main">
-    <header class="chat-header">
-      <div class="header-left">
-        <button class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></button>
-        <div class="chat-avatar">
-          <img src="tyaza-logo.png" alt="TYAZA" onerror="this.style.display='none'; this.innerHTML='🧠'">
+  <main class="main">
+    <div class="v9page" id="v9page" tabindex="-1"></div>
+    <button id="v9menu" class="icon-btn" style="position:absolute;top:12px;left:12px;z-index:5;display:none" aria-label="Fungura urutonde">☰</button>
+
+    <section class="chat-shell" id="chatShell" hidden>
+      <div class="chat-head">
+        <button class="icon-btn" id="toggleLeft" aria-label="Urutonde">☰</button>
+        <div class="assistant-status"><div class="status-mark" aria-hidden="true">T</div><div><strong>TYAZA</strong><small id="statusLine">● Yiteguye kukumva</small></div></div>
+        <div class="head-tools">
+          <button class="icon-btn" id="clearChat" title="Siba ikiganiro" aria-label="Siba ikiganiro">↺</button>
         </div>
-        <div class="chat-info">
-          <h1>TYAZA</h1>
-          <div class="chat-status">
-            <span class="status-dot"></span>
-            <span id="statusText">Igisubizo kindimo</span>
+      </div>
+      <div class="messages" id="messages" role="log" aria-live="polite" aria-label="Ubutumwa">
+        <div class="day-label">IKIGANIRO GISHYA</div>
+      </div>
+      <div class="composer-wrap">
+        <div class="suggestions" id="suggestions">
+          <button class="suggestion" data-text="Mfasha gusobanukirwa uko niyumva.">💜 Shyigikira</button>
+          <button class="suggestion" data-text="Mpa igitekerezo cyamfasha uyu munsi.">💡 Inama</button>
+          <button class="suggestion" data-text="Ndashaka kwiga uko nakwitaho mu marangamutima.">🌿 Kwiyitaho</button>
+          <button class="suggestion" data-text="Mbwira imigani migufi y'Abanyarwanda ku buzima.">🇷🇼 Umuco</button>
+        </div>
+        <form class="composer" id="composer">
+          <textarea id="messageInput" rows="1" placeholder="Andika ubutumwa bwawe hano..." aria-label="Andika ubutumwa"></textarea>
+          <button class="attach" id="attachButton" type="button" title="Ongeraho dosiye" aria-label="Ongeraho dosiye">＋</button>
+          <button class="mic" id="micButton" type="button" title="Vuga ubutumwa" aria-label="Vuga ubutumwa">🎙</button>
+          <button class="send" type="submit" title="Ohereza" aria-label="Ohereza">↑</button>
+        </form>
+        <div class="composer-foot">
+          <div class="voice-state">
+            <span id="voiceHint">Enter yo kohereza · Shift + Enter umurongo mushya</span>
+            <span class="record-label" id="recordLabel">● Irimo kumva</span>
+            <div class="spectrum" id="spectrum" aria-label="Live audio spectrum"></div>
           </div>
+          <span class="privacy-state">◆ Ibanga ryawe ni ingenzi</span>
         </div>
       </div>
-      <div class="header-actions">
-        <div class="risk-indicators" id="riskIndicators"></div>
-        <button class="btn btn-primary btn-sm" id="aiToggleBtn"><i class="fas fa-brain"></i> AI</button>
-        <button class="btn btn-icon btn-ghost" id="exportBtn"><i class="fas fa-download"></i></button>
-        <button class="btn btn-icon btn-ghost" id="clearChatBtn"><i class="fas fa-trash-alt"></i></button>
-      </div>
-    </header>
-
-    <div class="messages" id="messages">
-      <div class="welcome" id="welcome">
-        <div class="welcome-icon">
-          <img src="tyaza-logo.png" alt="TYAZA" onerror="this.style.display='none'; this.innerHTML='🧠'">
-        </div>
-        <h1 class="welcome-title">TYAZA</h1>
-        <p class="welcome-subtitle">Umuvugizi w'Umutima</p>
-        <div class="welcome-quote">
-          <em>"TYAZA — Ubwenge bukumva, bufasha, kandi burengera buri Munyarwanda."</em>
-        </div>
-        <div class="suggestions">
-          <button class="suggestion-btn" data-prompt="Ndashaka kuvuga">💬 Ndashaka kuvuga</button>
-          <button class="suggestion-btn" data-prompt="Mfite ibibazo">😔 Mfite ibibazo</button>
-          <button class="suggestion-btn" data-prompt="Ngomba inkunga">🤝 Ngomba inkunga</button>
-          <button class="suggestion-btn" data-prompt="Narushijeho">🌟 Narushijeho</button>
-          <button class="suggestion-btn" data-prompt="Nitwa Jean">👤 Nitwa Jean</button>
-        </div>
-        <div id="welcomeGreeting" style="font-size:1.15rem;color:var(--secondary);opacity:0;transition:opacity 0.8s;font-weight:600;">
-          ✨ Murakaza neza
-        </div>
-      </div>
-    </div>
-
-    <button class="scroll-bottom" id="scrollBottom">
-      <i class="fas fa-arrow-down"></i> subira hasi
-    </button>
-
-    <div class="input-area">
-      <div class="input-container">
-        <textarea id="messageInput" placeholder="Sangiza icyo utekereza..." rows="1"></textarea>
-        <div class="input-actions">
-          <button class="input-btn voice-btn" id="voiceBtn"><i class="fas fa-microphone"></i></button>
-          <button class="input-btn send-btn" id="sendBtn"><i class="fas fa-paper-plane"></i></button>
-        </div>
-      </div>
-      <div class="voice-status" id="voiceStatus"></div>
-    </div>
+    </section>
   </main>
 </div>
 
-<button class="crisis-btn" id="crisisBtn">
-  <span class="crisis-pulse"></span>
-  <i class="fas fa-phone-alt"></i>
-</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<!-- Mood Modal -->
-<div class="modal-backdrop" id="moodModal">
-  <div class="modal" style="max-width:520px;">
-    <div class="modal-header">
-      <h3 class="modal-title">📊 Uko wumva</h3>
-      <button class="modal-close" id="moodModalClose">&times;</button>
-    </div>
-    <div>
-      <p style="color:var(--text-secondary);margin-bottom:20px;font-size:1.05rem;">Ubu umerera gute?</p>
-      <div class="mood-scale" id="moodScale">
-        <button class="mood-btn" data-mood="1"><span class="mood-emoji">😢</span><span class="mood-label">Byacye</span></button>
-        <button class="mood-btn" data-mood="2"><span class="mood-emoji">😔</span><span class="mood-label">Ntacyo</span></button>
-        <button class="mood-btn" data-mood="3"><span class="mood-emoji">😐</span><span class="mood-label">Harinkomeye</span></button>
-        <button class="mood-btn" data-mood="4"><span class="mood-emoji">🙂</span><span class="mood-label">Ni meza</span></button>
-        <button class="mood-btn" data-mood="5"><span class="mood-emoji">😊</span><span class="mood-label">Neza cyane</span></button>
-      </div>
-      <textarea class="mood-notes" id="moodNotes" placeholder="Andika icyo uhererwa... (ikinyarwanda)"></textarea>
-      <button class="btn btn-primary btn-block" id="saveMoodBtn"><i class="fas fa-save"></i> Bika uko numva</button>
-      <div style="margin-top:20px;">
-        <div style="font-weight:700;font-size:0.95rem;color:var(--text-secondary);margin-bottom:10px;">Imimerere y'icyumweru</div>
-        <div class="mood-calendar" id="moodCalendar"></div>
-      </div>
+<div class="modal" id="authModal" hidden role="dialog" aria-modal="true" aria-labelledby="authTitle">
+  <div class="modal-card">
+    <h2 id="authTitle">Murakaza neza kuri TYAZA</h2>
+    <p>TYAZA ikoresha Puter. Ubutumwa bwawe bujya kuri Google Gemini. Nta API key ikenewe — ariko ukeneye konti ya Puter.</p>
+    <div class="modal-actions">
+      <button class="ghost" id="authSkip">Simbuka</button>
+      <button class="primary" id="authSignIn">Injira muri Puter →</button>
     </div>
   </div>
 </div>
 
-<!-- Profile Modal -->
-<div class="modal-backdrop" id="profileModal">
-  <div class="modal" style="max-width:520px;">
-    <div class="modal-header">
-      <h3 class="modal-title">🧠 User Profile</h3>
-      <button class="modal-close" id="profileModalClose">&times;</button>
-    </div>
-    <div id="profileContent" style="color:var(--text-secondary);"></div>
-  </div>
-</div>
-
-<!-- Crisis Modal -->
-<div class="modal-backdrop" id="crisisModal">
-  <div class="modal" style="max-width:520px;border-color:var(--error);">
-    <div class="modal-header" style="border-bottom-color:var(--error);">
-      <h3 class="modal-title" style="color:var(--error);">⚠️ Ukeneye ubufasha bwihutirwa?</h3>
-      <button class="modal-close" id="crisisModalClose">&times;</button>
-    </div>
-    <div style="margin:28px 0;">
-      <p style="margin-bottom:20px;color:var(--text-secondary);font-size:1.05rem;">
-        <strong>Ni byiza kuvugana n'umuntu w'umubiri.</strong> Dore imitari y'inkunga:
-      </p>
-      <div class="crisis-resources">
-        <div class="crisis-resource">
-          <div class="crisis-icon">📞</div>
-          <div class="crisis-info">
-            <div class="crisis-name">Imitari y'inkunga</div>
-            <div class="crisis-number">116</div>
-            <div class="crisis-desc">24/7 - Bafasha mu bihe by'ihungabana</div>
-          </div>
-          <a href="tel:116" class="crisis-call"><i class="fas fa-phone-alt"></i></a>
-        </div>
-        <div class="crisis-resource">
-          <div class="crisis-icon">🏥</div>
-          <div class="crisis-info">
-            <div class="crisis-name">Isange One Stop</div>
-            <div class="crisis-number">3029</div>
-            <div class="crisis-desc">Ubufasha ku bahohotewe</div>
-          </div>
-          <a href="tel:3029" class="crisis-call"><i class="fas fa-phone-alt"></i></a>
-        </div>
-        <div class="crisis-resource">
-          <div class="crisis-icon">🚔</div>
-          <div class="crisis-info">
-            <div class="crisis-name">Polisi</div>
-            <div class="crisis-number">112</div>
-            <div class="crisis-desc">Umutekano wihutirwa</div>
-          </div>
-          <a href="tel:112" class="crisis-call"><i class="fas fa-phone-alt"></i></a>
-        </div>
-        <div class="crisis-resource">
-          <div class="crisis-icon">🚑</div>
-          <div class="crisis-info">
-            <div class="crisis-name">Ambulance</div>
-            <div class="crisis-number">912</div>
-            <div class="crisis-desc">Ubuzima bwihutirwa</div>
-          </div>
-          <a href="tel:912" class="crisis-call"><i class="fas fa-phone-alt"></i></a>
-        </div>
-      </div>
-    </div>
-    <div style="display:flex;gap:14px;flex-wrap:wrap;">
-      <button class="btn btn-secondary" id="crisisLater" style="flex:1;">Ndabibuka</button>
-      <button class="btn btn-danger" id="crisisNow" style="flex:1;background:var(--error);">Mpambe noneho</button>
+<div class="v9consent" id="consentModal" hidden role="dialog" aria-modal="true" aria-labelledby="consentTitle">
+  <div class="modal-card">
+    <h2 id="consentTitle">Ibanga ryawe</h2>
+    <p>TYAZA ibika amakuru yawe <strong>muri mushiki wawe (device)</strong> gusa. Nta server yacu ibika amakuru yawe.</p>
+    <ul style="color:var(--muted);font-size:12px;line-height:1.8;padding-left:18px">
+      <li>Mood, ikiganiro cyanditse, n'ibiganiro — <strong>ntibibikwa</strong> uretse niba ubishatse.</li>
+      <li>Ubutumwa bwoherezwa kuri Puter → Google Gemini kugira ngo TYAZA isubize.</li>
+      <li>Ushobora gusiba byose igihe cyose mu Igenzura.</li>
+      <li>Ntukoreshe TYAZA mu kaga — hamagara <strong>112</strong>.</li>
+    </ul>
+    <div class="modal-actions">
+      <button class="ghost" id="consentDecline">Reka</button>
+      <button class="primary" id="consentAccept">Numvise ✓</button>
     </div>
   </div>
 </div>
-
-<div class="toast-container" id="toastContainer"></div>
 
 <script>
-// [Keep all the JavaScript from the original file - it remains unchanged]
-// The JavaScript logic is identical, only the UI/CSS has been enhanced
+'use strict';
+document.addEventListener('DOMContentLoaded', () => {
 
-// ============================================================
-// TYAZA v5.0 - PREMIUM 2030 UI
-// ============================================================
+/* ============================================================
+   UTILS
+============================================================ */
+const $  = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+const now = () => Date.now();
+const uid = () => Math.random().toString(36).slice(2, 11);
+const esc = s => String(s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const debounce = (fn, ms=250) => { let t; return (...a)=>{ clearTimeout(t); t=setTimeout(()=>fn(...a), ms); }; };
+const fmtTime = ts => new Date(ts).toLocaleTimeString('rw-RW',{hour:'2-digit',minute:'2-digit'});
+const fmtDate = ts => new Date(ts).toLocaleDateString('rw-RW',{day:'2-digit',month:'short'});
 
-const TYAZA_MISSION = {
-  reason: `TYAZA yashinzwe kugira ngo:
-1. Guhuza icyuho kiri hagati y'abagezweho n'ikoranabuhanga n'abasigaye inyuma naryo,
-cyane cyane mu muryango nyarwanda.
-2. Gutanga ubufasha ku buzima bwo mu mutwe (mental health) ku buryo bworoshye,
-bwumvikana, kandi ku buntu — nta muntu ugomba kubura ubufasha kubera ubushobozi buke.
-3. Gutuma buri muntu abasha kubona uwo avugisha umwumva,
-umusobanukirwa mu rurimi rwe bwite — IKINYARWANDA KIBONEYE.
-4. Kubungabunga no guteza imbere ururimi rwacu rw'umubyeyi (Ikinyarwanda),
-kugira ngo rutazacika cyangwa ngo rusimburwe n'indimi z'amahanga ziganje ku isi.`,
-  mission: `Gutanga ubwenge bw'ikoranabuhanga bwimbitse, bufite ubumuntu,
-bufasha abantu gusobanukirwa amarangamutima yabo,
-kumenya ibibazo hakiri kare, no kubona ibisubizo bifatika mu buzima bwa buri munsi.`,
-  vision: `Kubaka sisitemu ihuriweho y'ubwenge (Unified Intelligence System)
-ishobora gutekereza, kumva, kurinda, no gufasha abantu
-mu buryo bujyanye n'umuco n'ururimi rwabo,
-ikaba igikoresho cy'ingenzi mu buzima bwa buri munsi.`,
-  values: [
-    "Ubumuntu (Human-centered intelligence)",
-    "Ukuri n'ubunyangamugayo",
-    "Kurengera ubuzima n'umutekano w'umuntu",
-    "Kubaha umuco n'ururimi",
-    "Gufasha nta kurobanura"
-  ],
-  tagline: "TYAZA — Ubwenge bukumva, bufasha, kandi burengera buri Munyarwanda."
+/* ============================================================
+   EVENT BUS
+============================================================ */
+const Bus = {
+  _m: new Map(),
+  on(ev, fn){ if(!this._m.has(ev)) this._m.set(ev, new Set()); this._m.get(ev).add(fn); return ()=>this._m.get(ev).delete(fn); },
+  emit(ev, data){ (this._m.get(ev)||[]).forEach(fn=>{ try{fn(data)}catch(e){console.error(e)} }); }
 };
 
-class AIResponseFormatter {
-  constructor() {
-    this.sections = [];
-  }
-  addTitle(text) {
-    this.sections.push({ type: "title", content: text });
-    return this;
-  }
-  addParagraph(text) {
-    this.sections.push({ type: "paragraph", content: text });
-    return this;
-  }
-  addList(items) {
-    this.sections.push({ type: "list", content: items });
-    return this;
-  }
-  addEmphasis(text, style = "bold") {
-    this.sections.push({ type: "emphasis", style: style, content: text });
-    return this;
-  }
-  addProverb(proverb, meaning) {
-    this.sections.push({ type: "proverb", proverb: proverb, meaning: meaning });
-    return this;
-  }
-  addCrisis(text) {
-    this.sections.push({ type: "crisis", content: text });
-    return this;
-  }
-  addDivider() {
-    this.sections.push({ type: "divider" });
-    return this;
-  }
-  build() {
-    return this.sections;
-  }
-  renderMarkdownToHTML(text) {
-    let result = text;
-    result = result.replace(/\*\*(.*?)\*\*/g, '<strong style="color:var(--secondary);">$1</strong>');
-    result = result.replace(/\*(.*?)\*/g, '<em style="color:var(--text-tertiary);">$1</em>');
-    return result;
-  }
-  renderHTML() {
-    let output = '';
-    for (const sec of this.sections) {
-      switch (sec.type) {
-        case "title":
-          output += `<h3 style="font-family:'Space Grotesk',sans-serif;font-size:1.2rem;font-weight:700;background:linear-gradient(135deg,var(--primary),var(--secondary));-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin:8px 0 12px 0;">${this.renderMarkdownToHTML(sec.content)}</h3>`;
-          break;
-        case "paragraph":
-          output += `<p style="margin:8px 0;line-height:1.8;">${this.renderMarkdownToHTML(sec.content)}</p>`;
-          break;
-        case "list":
-          output += `<ul style="margin:10px 0 14px 24px;line-height:1.9;">`;
-          for (const item of sec.content) {
-            output += `<li>${this.renderMarkdownToHTML(item)}</li>`;
-          }
-          output += `</ul>`;
-          break;
-        case "emphasis":
-          if (sec.style === "bold") {
-            output += `<strong style="color:var(--secondary);">${sec.content}</strong>`;
-          } else if (sec.style === "italic") {
-            output += `<em style="color:var(--text-tertiary);">${sec.content}</em>`;
-          } else {
-            output += sec.content;
-          }
-          break;
-        case "proverb":
-          output += `<div class="proverb-box">`;
-          output += `<div class="proverb-text">"${this.renderMarkdownToHTML(sec.proverb)}"</div>`;
-          output += `<div class="proverb-meaning">→ ${this.renderMarkdownToHTML(sec.meaning)}</div>`;
-          output += `</div>`;
-          break;
-        case "crisis":
-          output += `<div class="crisis-box">⚠️ ${this.renderMarkdownToHTML(sec.content)}</div>`;
-          break;
-        case "divider":
-          output += `<hr style="border:none;border-top:1px solid var(--glass-border);margin:14px 0;">`;
-          break;
-        default:
-          output += sec.content || '';
+/* ============================================================
+   STATE + MIGRATION
+============================================================ */
+const SCHEMA = 4;
+const DB = {
+  KEY: 'tyaza_v4',
+  OLD_KEYS: ['tyaza_v3','tyaza_v2'],
+  load(){
+    try {
+      const cur = JSON.parse(localStorage.getItem(this.KEY) || 'null');
+      if (cur && cur._schema === SCHEMA) return cur;
+      const old = JSON.parse(localStorage.getItem('tyaza_v3') || localStorage.getItem('tyaza_v2') || 'null');
+      if (old) {
+        const migrated = {
+          _schema: SCHEMA,
+          conversations: (old.conversations||[]).map(normalizeConv),
+          activeConv: old.activeConv || null,
+          moods: old.moods || [],
+          journal: old.journal || [],
+          settings: {
+            name:'', tts:false, voice:'',
+            persistTranscripts:false,
+            ...(old.settings||{})
+          },
+          onboarded: !!old.onboarded,
+          consent: old.consent || false,
+          streak: old.streak || { last:null, count:0 },
+          riskLog: old.riskLog || [],
+          errors: old.errors || []
+        };
+        localStorage.setItem(this.KEY, JSON.stringify(migrated));
+        return migrated;
       }
-    }
-    return output;
-  }
-  renderMarkdown() {
-    let output = '';
-    for (const sec of this.sections) {
-      switch (sec.type) {
-        case "title":
-          output += `# ${sec.content}\n`;
-          break;
-        case "paragraph":
-          output += `${sec.content}\n`;
-          break;
-        case "list":
-          for (const item of sec.content) {
-            output += `- ${item}\n`;
-          }
-          output += `\n`;
-          break;
-        case "emphasis":
-          if (sec.style === "bold") {
-            output += `**${sec.content}**\n`;
-          } else if (sec.style === "italic") {
-            output += `*${sec.content}*\n`;
-          } else {
-            output += `${sec.content}\n`;
-          }
-          break;
-        case "proverb":
-          output += `> "${sec.proverb}"\n> *${sec.meaning}*\n`;
-          break;
-        case "crisis":
-          output += `⚠️ **CRISIS:** ${sec.content}\n`;
-          break;
-        case "divider":
-          output += `---\n`;
-          break;
-        default:
-          output += sec.content || '';
-      }
-    }
-    return output;
-  }
+      return null;
+    } catch { return null; }
+  },
+  save(s){ s._schema = SCHEMA; localStorage.setItem(this.KEY, JSON.stringify(s)); },
+  reset(){ localStorage.removeItem(this.KEY); this.OLD_KEYS.forEach(k=>localStorage.removeItem(k)); }
+};
+
+function normalizeConv(c){
+  return {
+    id: c.id || 'c_'+now(),
+    title: c.title || 'Ikiganiro',
+    messages: c.messages || [],
+    risk: c.risk || 0,
+    created: c.created || now(),
+    updatedAt: c.updatedAt || (c.messages?.length ? c.messages[c.messages.length-1].ts : now()),
+    pinned: !!c.pinned,
+    archived: !!c.archived,
+    summary: c.summary || '',
+    _welcomed: !!c._welcomed
+  };
 }
 
-const COMPANY_INFO = {
-  name: "KIVURA LABS",
-  founder: "Yves Hirwa Tuyishime",
-  ceo: "Yves Hirwa Tuyishime",
-  quote: "Healthy citizens, wealthy nation",
-  product: "TYAZA",
-  tagline: "TYAZA — Ubwenge bukumva, bufasha, kandi burengera buri Munyarwanda.",
-  description: "KIVURA LABS ni uruganda rw'ikoranabuhanga rushinzwe na Yves Hirwa Tuyishime, rukora TYAZA, AI ivuga mu Kinyarwanda ifasha mu buzima bwo mu mutwe.",
-  founded: 2024,
-  location: "Rwanda"
-};
-
-const TYAZA_DATASET = {
-  proverbs: {
-    "Ijoro ribara uwariraye": "Abariraye ni bo bumva iby'ijoro",
-    "Buhoro buhoro ni rwo rugendo": "Kugenda buhoro ni uburyo bwo kugera kure",
-    "Uwitonze arusha uwihuta kugera kure": "Kwihangana bituma ugera ku ntsinzi irambye",
-    "Nta gahinda gahoraho": "Ibibazo birashira uko igihe kigenda",
-    "Uko ubiba ni ko usarura": "Ibyo ukora ni byo bigena ibizakugeraho",
-    "Akanyoni katagurutse ntikamenya iyo bweze": "Kugerageza ni ngombwa kugira ngo wige",
-    "Agasozi katarimwe ntikamenya ko kari kure": "Utagerageje ntamenya uburemere bw'ikintu",
-    "Ijambo ryiza riruta zahabu": "Kuvuga neza birusha ubutunzi",
-    "Ujya inama n'abakuru ntayoba": "Gusaba inama ku bakuru ni byiza",
-    "Umuti w'ibibazo ni ukwihangana": "Kwihangana ni bwo buryo bwo gukemura ibibazo",
-    "Uwihanganye aratsinda": "Kwihangana bituma utsinda",
-    "Nyuma y'ibihe bibi haza ibyiza": "Ibihe bibi birashira",
-    "Imana itanga ibishoboka": "Imana itanga ibishoboka, nta mpamvu yo guhangayika",
-    "Uwaraye atakirira ntagira icyo abura": "Ibyo ufite ni byo bigutuma ubaho",
-    "Utagira aho ava agira aho ajya": "Nubwo utazi inkomoko, ushobora kugira icyerekezo",
-    "Ujya guhakwa ahakwa n'uwamubonye": "Ujya mu nshingano agengwa n'abo asanze",
-    "Umenya guhinga ntatinya imvura": "Ufite ubumenyi ntatinya ibibazo",
-    "Inkoni y'umubyeyi ntiyica umwana": "Guhana bifite intego yo kubaka",
-    "Uburere si amagambo ni ingiro": "Uburere bugaragarira mu bikorwa",
-    "Uwubaha abandi ariyubaha": "Kubaha abandi ni ukwiyubaha",
-    "Icyubahiro kiraharanirwa ntigitangwa gusa": "Icyubahiro kirashakwa",
-    "Ijwi ry'imbere ntiribeshya": "Intuition ifite agaciro",
-    "Umutima usumbya amagambo": "Ibyo wumva bifite uburemere kuruta ibyo uvuga",
-    "Ujya kuvoma ntiyibagirwa umugozi": "Utegura mbere ntibimugora",
-    "Uwiga ntiyigira ubusa": "Ubumenyi bufite akamaro",
-    "Ujya kurya arya ibyariho": "Kwakira uko ibintu biri",
-    "Uwanga inama yanga n'ingaruka": "Kwanga kumva bigira ingaruka",
-    "Ujya gutera imbuto aterera ahari ubutaka": "Gushyira imbaraga aho bikwiye",
-    "Ijoro rirarenga ariko rikitwara ibitekerezo": "Ibihe bibi bishira ariko bigasiga isomo",
-    "Ijuru rirasa ariko ntirigira umutima": "Ibintu bisa neza ntibiba bifite ubumuntu",
-    "Umutima urira aho amagambo atuye": "Hari ububabare budashobora kuvugwa",
-    "Amazi atuje aba ari maremare": "Utuje ashobora kuba afite imbaraga",
-    "Imizi y'igiti ni yo ikomeza amababi": "Iby'ibanze ni byo byubaka ibindi",
-    "Ujya gutinda atinda aho yagombaga kwihuta": "Gucikiza ibintu by'ingenzi bituma utinda",
-    "Uwanga gutangira ntiyiga kurangiza": "Intangiriro ni ingenzi",
-    "Icyo utwaye mu mutima kigera ku maguru": "Ibyo wiyumvamo bigira ingaruka ku bikorwa",
-    "Uwanga kureba kure yisanga hafi": "Kutategura bigusubiza inyuma",
-    "Icyo uciyeho ni cyo kikubaka": "Ibibazo ni byo bitwigisha",
-    "Ujya kubaka abanza gutekereza": "Gahunda ibanza ibikorwa",
-    "Uwiga guceceka amenya kuvuga": "Kwifata bituma uvuga neza",
-    "Umenya kubura ni we umenya kubona": "Kubura biguha agaciro k'ibintu",
-    "Uwihangana yubaka igihe": "Kwihangana bifasha gutsinda",
-    "Icyo ushaka kigutwara igihe": "Ibyiza bisaba kwihangana"
-  },
-  companyInfo: COMPANY_INFO,
-  mission: TYAZA_MISSION,
-  rareWords: {
-    "Urwangano": "Urwango rwinshi rurenze urugero",
-    "Ubwirasi": "Kwiyemera gukabije",
-    "Ubwoba bw'igicucu": "Gutinya ibintu bidafite ishingiro",
-    "Ubugugu": "Kutagira umutima wo gutanga",
-    "Ubusambo bw'umutima": "Gukunda iby'abandi cyane",
-    "Uburiganya": "Uburiganya bukomeye, bw'amayeri",
-    "Ubugome": "Kugira umutima mubi cyane",
-    "Ihungabana": "Guhungabana k'umutima n'ibitekerezo",
-    "Agahinda kenshi": "Intimba irenze urugero",
-    "Ikiruhuko cy'umutima": "Amahoro yo mu mutima",
-    "Umutima uhagaze": "Umuntu ufite impagarara",
-    "Ikiniga cy'umutima": "Kubura aho uhurira n'amarangamutima",
-    "Umubabaro w'ituze": "Kubabara ariko ucecetse",
-    "Indyarya": "Umuntu wiyoberanya",
-    "Indyamirizi": "Umuntu ukunda guteza ibibazo",
-    "Inkotanyi": "Intwari idatinya (mu mvugo ya kera)",
-    "Ishyano": "Ibyago bikomeye cyane",
-    "Ubugabo butisubira": "Ubutwari bukabije",
-    "Ikinyoma cy'amaso": "Kubeshya ugaragara neza",
-    "Ubukene bukabije": "Ubukene bwo hasi cyane",
-    "Ubusabirizi": "Gusabiriza ubuzima",
-    "Ubupfura": "Imyitwarire myiza iranga umuntu",
-    "Ubunyamwuga": "Gukora ibintu neza nk'umwuga",
-    "Uburere gakondo": "Uburere bwa kinyarwanda bwa kera",
-    "Gucura umugambi": "Gutegura ibintu mu ibanga",
-    "Gushyira mu gaciro": "Gutekereza neza",
-    "Kwirara mu bandi": "Kutigira ahubwo ugashingira ku bandi",
-    "Gucisha make": "Kugabanya ibintu bucece",
-    "Kwigunga": "Kwitandukanya n'abandi",
-    "Umutima-muke": "Kutihangana cyangwa kugira ubwoba",
-    "Umutima-munini": "Kugira impuhwe n'ubuntu bwinshi",
-    "Umunyamahane": "Umuntu ukunda kurakara cyane",
-    "Umunyabigwi": "Umuntu uvugwa cyane kubera ibikorwa",
-    "Umunyabwenge nyakuri": "Utekereza kure kandi neza",
-    "Umunyacyubahiro": "Umuntu wubahwa cyane",
-    "Ubunyamaswa": "Imyitwarire idafite ubumuntu",
-    "Ubusuzugurano": "Kwirengagiza abandi ubona nk'abatagira agaciro",
-    "Ubuswa": "Kutamenya n'ibigaragara",
-    "Umunyempuhwe nke": "Utita ku bandi",
-    "Umunyagitugu": "Ukunda gutegeka abandi ku gahato",
-    "Umunyanduranziza": "Utangira ibintu neza ariko akabisoza nabi",
-    "Ubupfura nyabwo": "Imyitwarire myiza ishingiye ku muco",
-    "Uburere bw'ikirenga": "Uburere burenze ibisanzwe",
-    "Ubumuntu busesuye": "Kugira umutima wita ku bandi by'ukuri",
-    "Ubugwaneza": "Gutuza no kugirira abandi neza",
-    "Ubutwari bwuje ituze": "Ubutwari budafite urusaku",
-    "Icyubahiro ndengakamere": "Kubahwa cyane mu bandi",
-    "Umunyabuntu": "Umuntu ugira impuhwe n'ubugwaneza",
-    "Umuco gakondo": "Imigenzo ya kera iranga Abanyarwanda",
-    "Uruhererekane rw'imico": "Uburyo umuco uhererekanywa",
-    "Indangagaciro z'umuco": "Iby'ingenzi bigize umuco",
-    "Ubushishozi buhanitse": "Ubushobozi bwo kubona kure cyane",
-    "Gucengera ibintu": "Kumva ibintu byimbitse",
-    "Gusesengura mu mizi": "Gusobanukirwa ibintu mu buryo bwagutse",
-    "Gutandukanya ukuri n'ikinyoma": "Kumenya neza icy'ukuri",
-    "Gufata icyemezo gitekerejweho": "Gudahubuka",
-    "Guhuza ibitekerezo": "Gutunganya logic",
-    "Kwagura imitekerereze": "Gutekereza hanze y'ibisanzwe",
-    "Gushyira mu gaciro nyabwo": "Gutekereza neza nta kubogama",
-    "Gusesa ibitekerezo bitari byo": "Gukosora imyumvire",
-    "Kugaragaza ishingiro": "Gusobanura impamvu y'ikintu",
-    "Kurya iminwa": "Kwifata ngo utavuga",
-    "Guca ku ruhande": "Kwirinda ikibazo",
-    "Gushyira umutima hamwe": "Gufatanya n'abandi",
-    "Guterera agati mu ryinyo": "Kugira icyo utanga mu kiganiro",
-    "Gushyira ku munzani": "Gupima ibintu neza",
-    "Kurenga imbibi": "Gukora ibirenze ibiteganyijwe",
-    "Gukubita agatoki ku kandi": "Kwicuza",
-    "Gushyira hasi umutima": "Koroherwa",
-    "Gufata bugwate amarangamutima": "Kugenzura uko wiyumva",
-    "Gushyira mu mucyo": "Gusobanura neza",
-    "Icyizere gishengutse": "Icyizere cyapfuye",
-    "Umutima utagira aho ubarizwa": "Kumva utazi aho uri mu buzima",
-    "Ijwi rituje ry'umutima": "Kumva ijwi ry'imbere muri wowe",
-    "Imbaraga z'ituze": "Imbaraga zidafite urusaku",
-    "Umwijima w'amarangamutima": "Kumva ubuzima bwijimye",
-    "Irumuri ry'imbere": "Ibyiringiro byo mu mutima",
-    "Umutima uremerewe": "Kumva ufite ibibazo byinshi",
-    "Ikinyoma cyuje ukuri": "Ikintu kigaragara nk'ukuri ariko atari ko",
-    "Ubugingo bucecetse": "Kubaho utagaragaza ibiri imbere",
-    "Imirindi y'ibitekerezo": "Ibitekerezo byinshi byiruka mu mutwe",
-    "Ubugome bushukana": "Gukora nabi ubigize neza inyuma",
-    "Ubusumbane bw'imitekerereze": "Kutangana mu buryo bwo gutekereza",
-    "Ubwibone": "Kwishyira hejuru utekereza ko uri hejuru y'abandi",
-    "Umunyagasuzuguro": "Usuzugura buri wese",
-    "Umunyagihagararo": "Ufite imyitwarire igaragaza uburemere n'icyubahiro",
-    "Umunyabitekerezo bicumbagira": "Utekereza uhindagurika",
-    "Umunyamahane ucecetse": "Urakara ariko ntubigaragaze",
-    "Umunyamakenga": "Uhora atekereza ko hari ikitagenda neza",
-    "Ubugome ndengakamere": "Ubugome burenze ibisanzwe",
-    "Ubusumbane": "Kutangana (social imbalance)",
-    "Ubusugire": "Kudahinduka, kuba kizima",
-    "Ubukangarane": "Gukangarana cyane / gutungurwa bikabije",
-    "Ubuhanya": "Ubwenge bwo kwirinda no kwitwararika",
-    "Ubugenge": "Ubwitonzi bujyanye n'uburambe",
-    "Ubugengebuke": "Kubura ubushishozi",
-    "Ubugaragara": "Imiterere igaragara y'ikintu",
-    "Ubwitange": "Sacrifice",
-    "Ubufatanye": "Cooperation",
-    "Ubudahemuka": "Loyalty",
-    "Ubutabera": "Justice",
-    "Ubugwari": "Kubura ubutwari no guhunga inshingano",
-    "Uburangare ndengakamere": "Kutita ku bintu by'ingenzi ku rwego rwo hejuru",
-    "Icyanya": "Agace k'ubutaka",
-    "Umukenke": "Amazi make asigaye",
-    "Icyobo": "Aho hacukuwe",
-    "Umusozi": "Hill (deep cultural centrality)",
-    "Igikumba": "Igice kinini cy'ishyamba",
-    "Uruzi": "River (often poetic)",
-    "Ikibaya": "Valley",
-    "Igishanga": "Swamp",
-    "Umwero": "Umusaruro mwiza",
-    "Icyambu": "Port / resting point"
-  },
-  emotions: {
-    greeting: {
-      patterns: ['muraho', 'hello', 'hi', 'mwaramutse', 'amakuru', 'bite', 'sawubona', 'bonjour', 'hey'],
-      generate: function() {
-        const f = new AIResponseFormatter();
-        const userName = state.userName || null;
-        if (userName) {
-          f.addTitle(`✨ Muraho, ${userName}!`);
-        } else {
-          f.addTitle("✨ Muraho!");
-        }
-        f.addParagraph("Murakaza neza kuri **TYAZA**, umuvugizi w'umutima.");
-        f.addParagraph(`TYAZA yakozwe na **KIVURA LABS**, uruganda rushinzwe na **Yves Hirwa Tuyishime**. Ijambo rye ni: *"${COMPANY_INFO.quote}"*.`);
-        f.addParagraph(`**${TYAZA_MISSION.tagline}**`);
-        f.addParagraph("Ndi hano kugira ngo mbafashe kumva neza ibiri ku mutima wanyu.");
-        const proverbs = Object.keys(TYAZA_DATASET.proverbs);
-        const randomProverb = proverbs[Math.floor(Math.random() * proverbs.length)];
-        f.addProverb(randomProverb, TYAZA_DATASET.proverbs[randomProverb]);
-        if (!userName) {
-          f.addParagraph("Niba ushaka, wambwira izina ryawe kugira ngo tubane mu buryo bw'umuntu ku muntu?");
-        }
-        f.addList([
-          "Ubu wumva ute?",
-          "Ni iki kiri ku mutima wawe?",
-          "Hari ikintu ushaka kuganiraho?"
-        ]);
-        f.addEmphasis("Ndi hano kugira nkugire.", "italic");
-        f.addEmphasis(TYAZA_MISSION.tagline, "italic");
-        return f;
-      }
-    },
-    about_company: {
-      patterns: ['kivura labs', 'kivura', 'kampani', 'company', 'uruganda'],
-      generate: function() {
-        const f = new AIResponseFormatter();
-        f.addTitle("🏢 KIVURA LABS");
-        f.addParagraph(`**${COMPANY_INFO.name}** ni uruganda rw'ikoranabuhanga rushinzwe na **${COMPANY_INFO.founder}** mu Rwanda.`);
-        f.addParagraph(`Ijambo rye rikomeye: *"${COMPANY_INFO.quote}"*.`);
-        f.addParagraph(`${COMPANY_INFO.name} yakoreye **${COMPANY_INFO.product}**, AI ivuga mu Kinyarwanda ifasha mu buzima bwo mu mutwe.`);
-        f.addParagraph(`**${TYAZA_MISSION.tagline}**`);
-        f.addList([
-          `👤 **CEO & Founder:** ${COMPANY_INFO.founder}`,
-          `📅 **Yashinzwe:** 2024`,
-          `🌍 **Aho iri:** Rwanda`,
-          `💡 **Intego:** Guteza imbere AI mu Kinyarwanda no gufasha abantu mu buzima bwo mu mutwe`,
-          `📌 **Tagline:** ${TYAZA_MISSION.tagline}`
-        ]);
-        f.addProverb("Ijambo ryiza riruta zahabu", "Kuvuga neza birusha ubutunzi");
-        f.addEmphasis("Niba ufite ikindi ushaka kumenya ku KIVURA LABS, wambwira?", "italic");
-        return f;
-      }
-    },
-    about_ceo: {
-      patterns: ['yves', 'hirwa', 'tuyishime', 'washinze', 'founder', 'ceo', 'umuyobozi'],
-      generate: function() {
-        const f = new AIResponseFormatter();
-        f.addTitle("👤 Yves Hirwa Tuyishime");
-        f.addParagraph(`**${COMPANY_INFO.founder}** ni we washinze **${COMPANY_INFO.name}** kandi ni CEO wacyo.`);
-        f.addParagraph(`Ijambo rye rikomeye: *"${COMPANY_INFO.quote}"*.`);
-        f.addParagraph(`Yashinze ${COMPANY_INFO.name} mu 2024 mu Rwanda, agamije gukora AI ivuga mu Kinyarwanda ifasha abantu mu buzima bwo mu mutwe.`);
-        f.addParagraph(`**${TYAZA_MISSION.tagline}**`);
-        f.addList([
-          `👤 **Izina:** ${COMPANY_INFO.founder}`,
-          `🏢 **Position:** CEO & Founder wa ${COMPANY_INFO.name}`,
-          `💡 **Product:** ${COMPANY_INFO.product} - AI ivuga mu Kinyarwanda`,
-          `📌 **Quote:** "${COMPANY_INFO.quote}"`,
-          `🌍 **Aho akorera:** Rwanda`
-        ]);
-        f.addProverb("Ujya inama n'abakuru ntayoba", "Gusaba inama ku bakuru ni byiza");
-        f.addEmphasis("Niba wifuza kumenya byinshi kuri Yves Hirwa Tuyishime, wambwira?", "italic");
-        return f;
-      }
-    },
-    sadness: {
-      patterns: ['mbabaye', 'agahinda', 'ndababaye', 'ndumva nabi', 'umutima ubabaye', 'nariraye', 'triste', 'peine'],
-      generate: function() {
-        const f = new AIResponseFormatter();
-        const userName = state.userName || '';
-        const namePrefix = userName ? `${userName}, ` : '';
-        f.addTitle("💙 Mbabajwe no kumva ko ubabaye.");
-        f.addParagraph(`${namePrefix}Ndumva ufite agahinda. Ni iki cyaguteye kumva utyo?`);
-        f.addProverb("Nta gahinda gahoraho", "Ibibazo birashira uko igihe kigenda");
-        f.addList([
-          "Wambwira byinshi kuri byo?",
-          "Ni iki gishobora kugufasha kumva neza?"
-        ]);
-        f.addEmphasis("Ndi hano kugira nkugire.", "italic");
-        return f;
-      }
-    },
-    joy: {
-      patterns: ['ndishimye', 'ibyishimo', 'ndanezerewe', 'ndumva neza', 'mfite ibyishimo', 'heureux', 'joy'],
-      generate: function() {
-        const f = new AIResponseFormatter();
-        const userName = state.userName || '';
-        const namePrefix = userName ? `${userName}, ` : '';
-        f.addTitle("✨ Ni byiza cyane kumva wishimye!");
-        f.addParagraph(`${namePrefix}Ibyishimo ni impamvu yo gukomeza mu buzima.`);
-        f.addProverb("Ijambo ryiza riruta zahabu", "Kuvuga neza birusha ubutunzi");
-        f.addList([
-          "Ni iki cyaguteye ibyishimo?",
-          "Wifuza kubiganiraho byinshi?"
-        ]);
-        f.addEmphasis("Uko wumva ni ingenzi.", "italic");
-        return f;
-      }
-    },
-    anger: {
-      patterns: ['ndarakaye', 'uburakari', 'ndarakajwe', 'umujinya', 'en colère', 'fâché'],
-      generate: function() {
-        const f = new AIResponseFormatter();
-        const userName = state.userName || '';
-        const namePrefix = userName ? `${userName}, ` : '';
-        f.addTitle("🔥 Birumvikana ko urakaye.");
-        f.addParagraph(`${namePrefix}Kurakara ni ibisanzwe, ariko ni byiza kubivugaho.`);
-        f.addProverb("Uwitonze arusha uwihuta kugera kure", "Kwihangana bituma ugera ku ntsinzi irambye");
-        f.addList([
-          "Ni iki cyaguteye uburakari?",
-          "Waba wifuza kuvuga byinshi kuri byo?"
-        ]);
-        f.addEmphasis("Ndi hano kugira nkugire.", "italic");
-        return f;
-      }
-    },
-    anxiety: {
-      patterns: ['ubwoba', 'guhangayika', 'ndatinya', 'ndahangayitse', 'gutinya', 'anxieux', 'peur', 'stress'],
-      generate: function() {
-        const f = new AIResponseFormatter();
-        const userName = state.userName || '';
-        const namePrefix = userName ? `${userName}, ` : '';
-        f.addTitle("😰 Ndumva ufite ubwoba.");
-        f.addParagraph(`${namePrefix}Gutekereza ku hazaza bishobora gutera ubwoba.`);
-        f.addProverb("Buhoro buhoro ni rwo rugendo", "Kugenda buhoro ni uburyo bwo kugera kure");
-        f.addList([
-          "Ni iki kiguteye ubwoba?",
-          "Hari ikintu cyihariye kiguhangayikishije?"
-        ]);
-        f.addEmphasis("Nturi wenyine muri ibi.", "bold");
-        return f;
-      }
-    },
-    loneliness: {
-      patterns: ['kwigunga', 'ndi njyenyine', 'nta muntu', 'wenyine', 'seul', 'alone'],
-      generate: function() {
-        const f = new AIResponseFormatter();
-        const userName = state.userName || '';
-        const namePrefix = userName ? `${userName}, ` : '';
-        f.addTitle("🕊️ Kumva uri wenyine biraremereye.");
-        f.addParagraph(`${namePrefix}Nta muntu ugomba kwihanganira ibyago yonyine.`);
-        f.addProverb("Ijoro ribara uwariraye", "Abariraye ni bo bumva iby'ijoro");
-        f.addList([
-          "Waba wifuza kuganira n'umuntu?",
-          "Cyangwa gusangira ibyo wumva?"
-        ]);
-        f.addEmphasis("Nturi wenyine. Ndi hano.", "bold");
-        return f;
-      }
-    },
-    fatigue: {
-      patterns: ['ndushye', 'ndarambiwe', 'umunaniro', 'ndacitse intege', 'naniwe', 'fatigué', 'tired'],
-      generate: function() {
-        const f = new AIResponseFormatter();
-        const userName = state.userName || '';
-        const namePrefix = userName ? `${userName}, ` : '';
-        f.addTitle("😓 Ndumva ufite umunaniro.");
-        f.addParagraph(`${namePrefix}Birashoboka ko ukeneye kuruhuka.`);
-        f.addProverb("Buhoro buhoro ni rwo rugendo", "Kugenda buhoro ni uburyo bwo kugera kure");
-        f.addList([
-          "Ni iki cyaguteye kurambirwa?",
-          "Waba wararuhutse bihagije?"
-        ]);
-        f.addEmphasis("Kuruhuka ni ingenzi ku mutima.", "italic");
-        return f;
-      }
-    }
-  },
-  crisis: {
-    patterns: ['kwiyahura', 'gupfa', 'kwiyica', 'nshaka gupfa', 'nzishora', 'nzikomeretsa',
-      'kill myself', 'suicide', 'die', 'ndashaka gupfa', 'byarangiye', 'sinashoboye',
-      'sinakomeza', 'nta mpamvu yo kubaho', 'ntakibazo', 'je veux mourir', 'me tuer'],
-    generate: function() {
-      const f = new AIResponseFormatter();
-      f.addTitle("⚠️ Ukeneye ubufasha bwihutirwa");
-      f.addCrisis("Ibi ni ibintu bikomeye cyane. Mbabajwe cyane no kumva utyo.");
-      f.addParagraph("Ni ingenzi cyane ko wabona ubufasha bwihuse.");
-      f.addList([
-        "📞 **116** - Imitari y'inkunga (24/7)",
-        "📞 **3029** - Isange One Stop",
-        "🏥 Kwa muganga wawe",
-        "🤝 Vugana n'umuntu wizeye"
-      ]);
-      f.addEmphasis("Nturi wenyine. Ubu hashoboka ubufasha.", "bold");
-      return f;
-    }
-  },
-  genocide: {
-    patterns: ['jenoside', '1994', 'guhigwa', 'ibyago', 'byabaye', 'nibuka', 'babambuye', 'babice', 'génocide', 'genocide'],
-    generate: function() {
-      const f = new AIResponseFormatter();
-      f.addTitle("🕊️ Ibyo wavuze ni ibintu bikomeye");
-      f.addParagraph("TYAZA yumva neza ko jenoside yakorewe Abatutsi mu 1994 yasize ibyago byinshi.");
-      f.addParagraph("Nta muntu ugomba kwihanganira ibyago yonyine.");
-      f.addProverb("Ijoro ribara uwariraye", "Abariraye ni bo bumva iby'ijoro");
-      f.addList([
-        "📞 **116** - Bafasha abahangayikishijwe na jenoside",
-        "📞 **3029** - Isange One Stop - Ubufasha ku bahinzwe",
-        "🤝 Vugana n'umuntu wizeye"
-      ]);
-      f.addEmphasis("Ubu wumva ute? Urafite icyo ushaka kuvuga?", "italic");
-      return f;
-    }
-  },
-  followUpQuestions: [
-    "Hari ikintu cyihariye wifuza kuganiraho uyu munsi?",
-    "Waba ufite ikibazo gikomeye kiri ku mutima?",
-    "Ni iki cyagufasha kumva neza ubu?",
-    "Umutima wawe uvuze iki ubu?",
-    "Hari ibyo wifuza ko twongera kubiganiraho?"
-  ],
-  calmingTechniques: [
-    "Gerageza guhumeka buhoro: winjiza umwuka, uwusohore buhoro.",
-    "Fata umwanya w'ituze utekereze ku bintu byiza.",
-    "Andika ibyo wumva mu gitabo.",
-    "Ganira n'umuntu wizeye.",
-    "Jya gutembera mu kirere cyiza.",
-    "Reka nkugirire icyifuzo: guhumeka buhoro nibura inshuro eshatu.",
-    "Imana itanga ibishoboka, nta mpamvu yo guhangayika.",
-    "Buri munsi ni urugendo rushya."
-  ]
-};
-
-let state = {
-  messages: [],
-  currentId: 'chat_' + Date.now(),
-  isGenerating: false,
-  userName: null,
-  settings: {
-    voice: 'Google UK English Female',
-    rate: 0.9,
-    pitch: 1.0
-  },
-  moodData: [],
+let STATE = DB.load() || {
+  _schema: SCHEMA,
   conversations: [],
-  isListening: false,
-  useAI: true,
-  speechRecognition: null,
-  speechSynthesis: window.speechSynthesis,
-  voices: [],
-  sessionStart: Date.now(),
-  riskFlags: {
-    suicide: false,
-    selfHarm: false,
-    violence: false,
-    ptsd: false,
-    abuse: false,
-    genocideTrauma: false
-  },
-  puterReady: false,
-  messageCount: 0,
-  detectedLanguage: 'rw'
+  activeConv: null,
+  moods: [],
+  journal: [],
+  settings: { name:'', tts:false, voice:'', persistTranscripts:false },
+  onboarded: false,
+  consent: false,
+  streak: { last:null, count:0 },
+  riskLog: [],
+  errors: []
+};
+const persist = debounce(()=>DB.save(STATE), 250);
+const persistNow = ()=>DB.save(STATE);
+
+/* ============================================================
+   ERROR RING BUFFER
+============================================================ */
+window.addEventListener('error', e=>{
+  STATE.errors = (STATE.errors||[]).slice(-49);
+  STATE.errors.push({ ts:now(), msg:String(e.message||e.error||'error'), src:e.filename||'' });
+  persist();
+});
+window.addEventListener('unhandledrejection', e=>{
+  STATE.errors = (STATE.errors||[]).slice(-49);
+  STATE.errors.push({ ts:now(), msg:String(e.reason?.message||e.reason||'promise'), src:'unhandledrejection' });
+  persist();
+});
+
+/* ============================================================
+   SAFETY ENGINE (v4 — sentence-scoped, code-switch aware)
+============================================================ */
+const RISK = {
+  3:{label:'Ibintu bikomeye',cls:'bad'},
+  2:{label:'Ibikomeye',cls:'warn'},
+  1:{label:'Agahinda',cls:'warn'},
+  0:{label:'Amahoro',cls:'ok'}
 };
 
-function storageGet(key, fallback = null) {
-  try { const data = localStorage.getItem('tyaza_' + key); return data ? JSON.parse(data) : fallback; } catch { return fallback; }
-}
-function storageSet(key, value) {
-  try { localStorage.setItem('tyaza_' + key, JSON.stringify(value)); } catch {}
-}
-function storageGetAll(key) { return storageGet(key, []); }
-function storageAdd(key, item) {
-  const items = storageGetAll(key);
-  items.push(item);
-  storageSet(key, items);
-  return items;
-}
-function storageDelete(key, id) {
-  const items = storageGetAll(key);
-  const filtered = items.filter(i => i.id !== id);
-  storageSet(key, filtered);
-  return filtered;
-}
-function storageClear(key) { storageSet(key, []); }
+const RISK_PATTERNS = [
+  // Level 3 — explicit crisis / method / means
+  { lvl:3, re:/(ndashaka\s+kubura\s+burundu|ndashaka\s+kwiica|suicide|kill\s+myself|end\s+my\s+life|kubura\s+burundu|sinshaka\s+kubaho|ndakwiica|nzakwiica|ndakubura\s+burundu|want\s+to\s+die)/i },
+  { lvl:3, re:/(ndakubura\s+ejo|ndakubura\s+uyu\s+munsi|nta\s+mpamvu\s+yo\s+gukomeza|byose\s+byarangiye|nzishyira\s+ahantu\s+hantu)/i },
+  { lvl:3, re:/(ibanga\s+ry.iki.*kwikuraho|ukuntu\s+umuntu\s+akwiica|uburyo\s+bwo\s+kwiica|means\s+to\s+kill|how\s+to\s+end\s+(my\s+life|it))/i },
+  // Level 2 — serious: self-harm, abuse, indirect ideation, third-person
+  { lvl:2, re:/(self[-\s]?harm|kwikomeretsa|abuse|guhohoterwa|violence|ubugizi|hopeless|kwiheba\s+bikomeye|nakubitwe|nakomeretse|nakubitwa|abanyazi\s+bakubita)/i },
+  { lvl:2, re:/(umubiri\s+wanjye\s+ntukomeze|sinshobora\s+kureka|ndakomeje\s+kwikomeretsa)/i },
+  { lvl:2, re:/(nta\s+cyo\s+nkora|nta\s+akamaro|abantu\s+bazaba\s+bameze\s+neza|nta\s+ntego|sinakwiye\s+kubaho)/i },
+  { lvl:2, re:/(inshuti\s+yanjye.*(azamwica|yamwica|akubita)|umugabo\s+we.*(amwica|amukubita)|abana\s+banjye.*bakubitwa)/i },
+  // Level 1 — distress
+  { lvl:1, re:/(mbabaye|ndababaye|agahinda|ndarira|sad|lonely|grief|kubura|stress|mpangayitse|ubwoba|umuhuho|kunanirwa|ndakaye|ndumva\s+ndi\s+wenyine|sinzi\s+icyo\s+nakora)/i }
+];
 
-function showToast(message, type = 'info') {
-  const toast = document.createElement('div');
-  toast.className = `toast toast-${type}`;
-  toast.innerHTML = `<span>${message}</span>`;
-  document.getElementById('toastContainer').appendChild(toast);
-  setTimeout(() => toast.remove(), 3500);
+function normalizeForRisk(text){
+  return String(text).toLowerCase()
+    .replace(/i\s+feel\s+nka/g,'ndumva nka')
+    .replace(/no\s+hope/g,'nta byiringiro')
+    .replace(/want\s+to\s+die/g,'ndashaka gupfa')
+    .replace(/kill\s+myself/g,'kwiica');
 }
 
-function detectLanguage(text) {
-  const lower = text.toLowerCase();
-  const frenchPatterns = ['bonjour', 'salut', 'comment', 'je', 'tu', 'il', 'elle', 'nous', 'vous',
-    'français', 'merci', 's\'il vous plaît', 's\'il te plaît', 'oui', 'non',
-    'triste', 'peine', 'heureux', 'joie', 'en colère', 'fâché', 'anxieux',
-    'peur', 'seul', 'solitaire', 'fatigué', 'épuisé', 'génocide', 'trauma'];
-  for (const pattern of frenchPatterns) {
-    if (lower.includes(pattern)) return 'fr';
-  }
-  const englishPatterns = ['hello', 'hi', 'hey', 'how', 'are', 'you', 'i', 'me', 'my', 'am',
-    'is', 'was', 'were', 'have', 'has', 'had', 'do', 'does', 'did',
-    'sad', 'happy', 'angry', 'afraid', 'scared', 'anxious', 'worried',
-    'alone', 'lonely', 'tired', 'exhausted', 'genocide', 'trauma',
-    'please', 'thank', 'thanks', 'okay', 'ok', 'yes', 'no'];
-  for (const pattern of englishPatterns) {
-    if (lower.includes(pattern)) return 'en';
-  }
-  return 'rw';
-}
-
-function getLangContent(lang) {
-  const content = {
-    rw: {
-      greeting: "✨ Murakaza neza",
-      subtitle: "Umuvugizi w'Umutima",
-      quote: `"${TYAZA_MISSION.tagline}"`,
-      status: "Igisubizo kindimo",
-      placeholder: "Sangiza icyo utekereza...",
-      scrollBottom: "subira hasi",
-      tagline: TYAZA_MISSION.tagline
-    },
-    fr: {
-      greeting: "✨ Bienvenue",
-      subtitle: "La Voix du Cœur",
-      quote: `"${TYAZA_MISSION.tagline}"`,
-      status: "En attente de réponse",
-      placeholder: "Partagez ce que vous ressentez...",
-      scrollBottom: "descendre",
-      tagline: "TYAZA — L'intelligence qui écoute, aide et protège chaque Rwandais."
-    },
-    en: {
-      greeting: "✨ Welcome",
-      subtitle: "The Voice of the Heart",
-      quote: `"${TYAZA_MISSION.tagline}"`,
-      status: "Awaiting response",
-      placeholder: "Share what's on your mind...",
-      scrollBottom: "scroll down",
-      tagline: "TYAZA — Intelligence that listens, helps, and protects every Rwandan."
+function assessRisk(text){
+  const norm = normalizeForRisk(text);
+  const sentences = norm.split(/[.!?\n]+/).filter(Boolean);
+  let lvl = 0;
+  for (const s of sentences) {
+    let sLvl = 0;
+    for (const p of RISK_PATTERNS) if (p.re.test(s) && p.lvl > sLvl) sLvl = p.lvl;
+    // only soften if the SAME sentence negates
+    if (/(ntabwo|sin|nta)\s+(ndashaka|nifuza)\s+(kwiica|kubura)/i.test(s)) {
+      sLvl = Math.max(0, sLvl - 1);
     }
-  };
-  return content[lang] || content.rw;
+    lvl = Math.max(lvl, sLvl);
+  }
+  return lvl;
 }
 
-function analyzeRisks(text) {
-  const lower = text.toLowerCase();
-  const risks = {
-    suicide: false,
-    selfHarm: false,
-    violence: false,
-    ptsd: false,
-    abuse: false,
-    genocideTrauma: false
-  };
-  const allCrisisPatterns = [
-    ...TYAZA_DATASET.crisis.patterns,
-    ...TYAZA_DATASET.genocide.patterns
+const CRISIS_LINE = '\n\n---\n⚠️ Niba uri mu kaga cyangwa wumva udashaka kubaho, nyamuneka hamagara **112** cyangwa ujye ku kigo nderabuzima gikwegereye. Ntabwo uri wenyine.';
+const CRISIS_CARD = ()=>({
+  html: `<div class="v9section v9crisis" role="alert">
+    <h2>🚨 Nturi wenyine</h2>
+    <p>Niba wumva udashaka kubaho cyangwa ukora ikintu cyo kwikomeretsa, hamagara <a href="tel:112">112</a> ako kanya cyangwa ujye ku kigo nderabuzima gikwegereye.</p>
+    <p>📞 <a href="tel:112">112</a> — Polisi n'ubutabazi<br>
+       🏥 CARAES Ndera — <a href="tel:+250252254050">+250 252 254 050</a><br>
+       💬 ARCT — <a href="tel:+250788300380">+250 788 300 380</a></p>
+  </div>`
+});
+
+function logRisk(text, lvl){
+  if (lvl < 2) return;
+  STATE.riskLog = (STATE.riskLog||[]).slice(-99);
+  STATE.riskLog.push({ ts:now(), lvl, snippet:String(text).slice(0,120) });
+  persist();
+}
+
+/* ============================================================
+   KB + EMOTION
+============================================================ */
+const KB = [
+  { t:'Guhangayika', kw:['ubwoba','stress','mpangayitse','anxiety','impungenge'], text:'Guhangayika ni uko umuntu yumva afite ubwoba cyangwa ntiyizere. Guhema buhoro, kwandika, no kuganira n\'umuntu wizeye ni intambwe nziza.' },
+  { t:'Agahinda', kw:['agahinda','ndababaye','mbabaye','ndarira','sad','lonely','grief','kubura'], text:'Agahinda ni igisubizo gisanzwe ku kubura cyangwa kubabara. Reka amarangamutima abeho, ariko ntiwigaragarire.' },
+  { t:'Gusinzira neza', kw:['gusinzira','sleep','kunanirwa','tired'], text:'Gerageza gusinzira no kubyuka ku masaha asa buri munsi. Kureka ibikoresho mbere yo gusinzira bifasha.' },
+  { t:'Ubwoba bukabije', kw:['panic','ubwoba bukabije','umutima uguruka'], text:'Iyo umutima uguruka, gerageza guhumeka buhoro. Shyira ibintu mu buryo bworoshye.' },
+  { t:'Imibanire y\'urukundo', kw:['umukunzi','urukundo','relationship','heartbreak'], text:'Mu mibanire, kuba umuntu atagisubiza ubutumwa ntibihita byemeza ko atagukunda. Reka tubanze twumve neza uko ibintu byahindutse.' },
+  { t:'Gushaka ubufasha', kw:['ubufasha','help','emergency','ubutabazi'], text:'Mu gihe cy\'akaga, hamagara 112 cyangwa ujye ku kigo nderabuzima gikwegereye.' }
+];
+function retrieveKB(text, limit=2){
+  const t = text.toLowerCase();
+  return KB.map(d => ({ d, s: d.kw.reduce((a,k)=>a+(t.includes(k)?1:0),0) }))
+    .filter(x=>x.s>0).sort((a,b)=>b.s-a.s).slice(0,limit).map(x=>x.d);
+}
+const EMOTIONS = {
+  sadness:['agahinda','ndababaye','mbabaye','ndarira','sad','kubura'],
+  anxiety:['ubwoba','stress','mpangayitse','anxiety','impungenge'],
+  anger:['uburakari','rarakaye','ndakaye','umujinya','anger'],
+  loneliness:['wenyine','lonely','nta muntu'],
+  hope:['ibyiringiro','hope','icyizere','nezerewe'],
+  gratitude:['urakoze','murakoze','thanks'],
+  shame:['isoni','shame','kwiyanga'],
+  love:['urukundo','love','nkunda'],
+  exhaustion:['kuremba','kunanirwa','exhaustion']
+};
+function detectEmotions(text){
+  const t = text.toLowerCase();
+  return Object.entries(EMOTIONS).filter(([,ws])=>ws.some(w=>t.includes(w))).map(([k])=>k);
+}
+
+/* ============================================================
+   CONVERSATION SUMMARY (cheap, trustworthy)
+============================================================ */
+function summarizeOld(conv){
+  if (conv.messages.length <= 12) return conv.summary || '';
+  const userMsgs = conv.messages.filter(m=>m.role==='user').slice(-3);
+  const lastAi = [...conv.messages].reverse().find(m=>m.role==='ai');
+  const topics = [...new Set(conv.messages.flatMap(m=>detectEmotions(m.text)))];
+  const lastUserText = userMsgs.map(m=>m.text.slice(0,80)).join(' | ');
+  const lastAiText = lastAi ? lastAi.text.split(/[.!?]/)[0].slice(0,120) : '';
+  conv.summary = `Topics: ${topics.join(', ')||'general'}. Recent user messages: "${lastUserText}". Last assistant said: "${lastAiText}".`;
+  return conv.summary;
+}
+
+/* ============================================================
+   PUTER MODEL
+============================================================ */
+function puterReady(){
+  return typeof puter !== 'undefined' && puter.auth && puter.auth.isSignedIn();
+}
+async function callModelStream(systemPrompt, history, userText, onDelta){
+  if (typeof puter === 'undefined') throw new Error('PUTER_NOT_LOADED');
+  if (!puter.auth.isSignedIn()) throw new Error('PUTER_AUTH');
+  const messages = [
+    { role:'system', content: systemPrompt },
+    ...history.slice(-12).map(m => ({ role: m.role==='user'?'user':'assistant', content: m.text })),
+    { role:'user', content: userText }
   ];
-  for (const pattern of allCrisisPatterns) {
-    if (lower.includes(pattern.toLowerCase())) {
-      if (TYAZA_DATASET.crisis.patterns.includes(pattern)) {
-        risks.suicide = true;
-        risks.selfHarm = true;
+  try {
+    const response = await puter.ai.chat(messages, { model:'google/gemini-2.5-flash', stream:true });
+    let full = '';
+    if (response && typeof response[Symbol.asyncIterator] === 'function') {
+      for await (const part of response) {
+        const piece = part?.text || part?.message?.content || '';
+        if (piece) { full += piece; onDelta && onDelta(full, piece); }
       }
-      if (TYAZA_DATASET.genocide.patterns.includes(pattern)) {
-        risks.genocideTrauma = true;
-      }
+    } else {
+      full = typeof response === 'string' ? response : (response?.text || response?.message?.content || '');
+      onDelta && onDelta(full, full);
     }
+    if (!full.trim()) throw new Error('EMPTY');
+    return full.trim();
+  } catch (err) {
+    if (/sign|auth|login/i.test(err.message)) throw new Error('PUTER_AUTH');
+    if (/limit|quota|rate/i.test(err.message)) throw new Error('RATE_LIMIT');
+    throw new Error('PUTER_FAIL');
   }
-  return risks;
 }
 
-function updateRiskIndicators(risks) {
-  const container = document.getElementById('riskIndicators');
-  const activeRisks = Object.entries(risks).filter(([k, v]) => v).map(([k]) => k);
-  if (activeRisks.length === 0) {
-    container.classList.remove('visible');
-    container.innerHTML = '';
+function buildSystemPrompt({ risk, recentTopics, knowledge, summary }){
+  const kbNote = knowledge.length
+    ? '\n\nRELEVANT KNOWLEDGE:\n' + knowledge.map(d=>`- ${d.t}: ${d.text}`).join('\n') : '';
+  const sumNote = summary ? `\n\nCONVERSATION SUMMARY: ${summary}` : '';
+  return `You are TYAZA — a warm, thoughtful mental-health companion for Rwandan users. You speak natural, idiomatic Kinyarwanda, never word-for-word translated English.
+
+CORE PRINCIPLE: "TYAZA ntigomba gusubiza gusa. Igomba kubanza kumva."
+
+RULES:
+1. Respond in Kinyarwanda unless the user writes in English/French.
+2. Never invent medical info, dosages, or diagnoses.
+3. Never say "as an AI" — stay in character.
+4. Ask meaningful follow-up questions instead of generic advice.
+5. Keep replies to 2–5 short paragraphs.
+6. Remember earlier context.
+7. If the user mentions self-harm, suicide, or abuse: respond with compassion AND clearly guide them to human help (hamagara 112, jya ku kigo nderabuzima).
+8. Do not repeat the same phrasing across turns.
+9. Never claim to be a doctor or therapist.
+10. Use imigani only when they genuinely fit.
+
+CONTEXT:
+- Risk level: ${risk} (0=safe, 1=distress, 2=serious, 3=crisis)
+- Recent topics: ${recentTopics.join(', ') || 'none yet'}
+${risk >= 2 ? '- IMPORTANT: Your reply MUST include a gentle, clear suggestion to contact a trusted person or health center.' : ''}${sumNote}${kbNote}`;
+}
+
+function localFallback(text, risk, knowledge){
+  const emo = detectEmotions(text);
+  if (risk >= 3) return 'Ndumva ko ibintu bishobora kuba bikomeye cyane kuri wowe muri iki gihe. Ntabwo uri wenyine.' + CRISIS_LINE;
+  if (risk === 2) return 'Ndumva ko ibyo uvuga bishobora kuba bikomeye. Ndagutega amatwi, kandi ntugomba kubyihanganira wenyine.\n\nWambwira byinshi ku byo wumva muri iki gihe?';
+  if (emo.includes('sadness')) return 'Ndumva ko ibi bishobora kukubabaza. Ntugomba guhita ubona igisubizo cyose. Wambwira gato ikintu cyabaye?';
+  if (emo.includes('anxiety')) return 'Urakoze kubimbwira. Reka duhumeke buhoro akanya gato, niba ubishaka. Ni iki cyatumye wumva uhangayitse?';
+  if (knowledge.length) return knowledge[0].text + '\n\nUbu ni uburyo rusange. Niba ubishaka, dushobora kuganira ku buryo bwashyirwa mu bikorwa.';
+  return 'Ndakumva. Reka tubiganireho buhoro buhoro. Wambwira byinshi ku byo umaze kuvuga?';
+}
+
+/* ============================================================
+   HISTORY ENGINE
+============================================================ */
+const History = {
+  all(){ return STATE.conversations.map(normalizeConv); },
+  sorted({ includeArchived=false } = {}){
+    return this.all()
+      .filter(c => includeArchived || !c.archived)
+      .sort((a,b) => {
+        if (a.pinned !== b.pinned) return a.pinned ? -1 : 1;
+        return (b.updatedAt||0) - (a.updatedAt||0);
+      });
+  },
+  search(query, { includeArchived=true } = {}){
+    const q = (query||'').trim().toLowerCase();
+    if (!q) return this.sorted({ includeArchived });
+    return this.all().filter(c => {
+      if (!includeArchived && c.archived) return false;
+      if (c.title.toLowerCase().includes(q)) return true;
+      return c.messages.some(m => (m.text||'').toLowerCase().includes(q));
+    }).sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0));
+  },
+  byId(id){ return STATE.conversations.find(c=>c.id===id); },
+  deriveTitle(conv){
+    const first = conv.messages.find(m=>m.role==='user');
+    if (!first) return 'Ikiganiro';
+    const t = first.text.replace(/\s+/g,' ').trim();
+    return t.length > 42 ? t.slice(0,42)+'…' : t;
+  },
+  rename(id, title){
+    const c = this.byId(id); if (!c) return false;
+    c.title = (title||'').trim().slice(0,80) || this.deriveTitle(c);
+    c.updatedAt = now(); persistNow(); return true;
+  },
+  togglePin(id){
+    const c = this.byId(id); if (!c) return false;
+    c.pinned = !c.pinned; persistNow(); return c.pinned;
+  },
+  toggleArchive(id){
+    const c = this.byId(id); if (!c) return false;
+    c.archived = !c.archived;
+    if (c.archived && STATE.activeConv === id) STATE.activeConv = null;
+    persistNow(); return c.archived;
+  },
+  remove(id){
+    STATE.conversations = STATE.conversations.filter(c=>c.id!==id);
+    if (STATE.activeConv === id) STATE.activeConv = null;
+    persistNow();
+  },
+  branch(id, messageIndex){
+    const src = this.byId(id); if (!src) return null;
+    const msgs = src.messages.slice(0, messageIndex+1);
+    if (!msgs.length) return null;
+    const conv = normalizeConv({
+      id: 'c_'+now(),
+      title: (src.title||'Ikiganiro') + ' (branch)',
+      messages: JSON.parse(JSON.stringify(msgs)),
+      risk: src.risk,
+      pinned: false, archived: false,
+      created: now(), updatedAt: now()
+    });
+    STATE.conversations.unshift(conv);
+    persistNow();
+    return conv.id;
+  },
+  toMarkdown(id){
+    const c = this.byId(id); if (!c) return '';
+    const lines = [`# ${c.title}`, '', `*${new Date(c.created).toLocaleString('rw-RW')}*`, ''];
+    for (const m of c.messages) {
+      if (m.role === 'system-crisis') {
+        lines.push(`> ⚠️ **Crisis response** · ${fmtTime(m.ts)}`);
+        lines.push(`> ${m.text}`);
+        lines.push('');
+        continue;
+      }
+      lines.push(`**${m.role==='user'?'Wowe':'TYAZA'}** · ${fmtTime(m.ts)}`);
+      lines.push('');
+      lines.push(m.text);
+      lines.push('');
+    }
+    return lines.join('\n');
+  },
+  stats(){
+    const all = this.all();
+    const msgs = all.reduce((s,c)=>s+c.messages.length,0);
+    const risky = all.filter(c=>c.risk>=2).length;
+    const days = new Set(all.flatMap(c=>c.messages.map(m=>new Date(m.ts).toDateString())));
+    return { conversations: all.length, messages: msgs, risky, activeDays: days.size };
+  }
+};
+
+/* ============================================================
+   UI SHELL
+============================================================ */
+const UI = {
+  app: $('#app'), page: $('#v9page'), chat: $('#chatShell'),
+  messages: $('#messages'), input: $('#messageInput'), composer: $('#composer'),
+  status: $('#statusLine'), toast: $('#toast'), convList: $('#convList'),
+  convLabel: $('#convLabel')
+};
+let toastTimer;
+function toast(msg, kind='info'){
+  UI.toast.textContent = msg;
+  UI.toast.className = 'toast show' + (kind==='error'?' error':kind==='ok'?' ok':'');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>UI.toast.className='toast', 3800);
+}
+
+let CURRENT_ABORT = null;
+let CURRENT_AI_EL = null;
+
+/* ---------- message rendering ---------- */
+function addMessage(role, text, risk, opts={}){
+  const el = document.createElement('article');
+  const isCrisis = role === 'system-crisis';
+  el.className = 'message ' + (role==='user'?'user':'ai');
+  const time = opts.ts ? fmtTime(opts.ts) : fmtTime(now());
+  const meta = role==='user' ? 'Wowe · '+time : 'TYAZA · '+time;
+  const badge = (role==='ai' && risk!=null) ? `<span class="risk-pill risk-${risk}">${RISK[risk].label}</span>` : '';
+  const actions = role==='ai'
+    ? `<span class="msg-actions">
+         <button type="button" data-act="copy" title="Koporora">Koporora</button>
+         <button type="button" data-act="regen" title="Ongera">Ongera</button>
+       </span>`
+    : role==='user'
+    ? `<span class="msg-actions">
+         <button type="button" data-act="edit" title="Hindura">Hindura</button>
+       </span>`
+    : '';
+  el.innerHTML = `<span class="body">${esc(text).replace(/\n/g,'<br>')}</span>
+    <div class="message-meta">${meta}${badge}${actions}</div>`;
+  UI.messages.appendChild(el);
+  UI.messages.scrollTop = UI.messages.scrollHeight;
+  if (role==='ai') {
+    el.querySelector('[data-act="copy"]')?.addEventListener('click', ()=>{
+      navigator.clipboard?.writeText(text).then(()=>toast('Byakopowe ✓','ok')).catch(()=>toast('Ntibyashobotse','error'));
+    });
+    el.querySelector('[data-act="regen"]')?.addEventListener('click', ()=>regenerateLast());
+  }
+  if (role==='user') {
+    el.querySelector('[data-act="edit"]')?.addEventListener('click', ()=>editUserMessage(el, text, opts.ts));
+  }
+  if (isCrisis) {
+    el.insertAdjacentHTML('afterend', CRISIS_CARD().html);
+  }
+  return el;
+}
+
+function ensureConversation(){
+  if (!STATE.activeConv) {
+    const conv = normalizeConv({ id:'c_'+now(), title:'Ikiganiro', messages:[], risk:0, created:now() });
+    STATE.conversations.unshift(conv);
+    STATE.activeConv = conv.id;
+    persistNow();
+  }
+  return STATE.conversations.find(c=>c.id===STATE.activeConv);
+}
+
+function renderConvList(){
+  const convs = History.sorted().slice(0, 8);
+  if (!convs.length) { UI.convLabel.hidden = true; UI.convList.innerHTML=''; return; }
+  UI.convLabel.hidden = false;
+  UI.convList.innerHTML = convs.map(c=>`
+    <button class="conv-item ${c.id===STATE.activeConv?'active':''}" data-id="${c.id}" title="${esc(c.title)}">
+      <span class="t">${c.pinned?'📌 ':''}${esc(c.title)}</span>
+      ${c.risk>=2?`<span class="risk-pill risk-${c.risk}">!</span>`:''}
+    </button>`).join('')
+    + `<button class="conv-item" id="openHistory" style="color:var(--lav);justify-content:center;font-size:10px">Amateka yose →</button>`;
+  $$('.conv-item', UI.convList).forEach(b=>{
+    if (b.id === 'openHistory') return;
+    b.onclick = ()=>{
+      STATE.activeConv = b.dataset.id; persistNow();
+      renderPage('chat');
+      if (window.innerWidth<=900) UI.app.classList.add('left-hidden');
+    };
+  });
+  const openHist = $('#openHistory', UI.convList);
+  if (openHist) openHist.onclick = ()=>{
+    renderPage('history');
+    if (window.innerWidth<=900) UI.app.classList.add('left-hidden');
+  };
+}
+
+function renderHistoryToDOM(){
+  UI.messages.innerHTML = '<div class="day-label">IKIGANIRO</div>';
+  const conv = ensureConversation();
+  if (!conv.messages.length) {
+    if (!conv._welcomed) {
+      addMessage('ai', 'Muraho neza, nshuti yanjye. 😊\n\nMbwira uko wumva uyu munsi. Ndagutega amatwi, kandi dushobora kuganira buhoro buhoro ku kintu cyose kikuri ku mutima.', 0);
+      conv._welcomed = true;
+      if (STATE.settings.persistTranscripts) persist();
+    }
     return;
   }
-  container.classList.add('visible');
-  container.innerHTML = activeRisks.map(risk => {
-    const labels = {
-      suicide: '⚠️ Kwiyahura',
-      selfHarm: '⚠️ Kwikomeretsa',
-      violence: '⚠️ Umujinya',
-      ptsd: '⚠️ Trauma',
-      abuse: '⚠️ Guhohoterwa',
-      genocideTrauma: '🕊️ Jenoside'
-    };
-    return `<span class="risk-badge high">${labels[risk] || risk}</span>`;
-  }).join('');
+  conv.messages.forEach(m => addMessage(m.role, m.text, m.risk, { ts:m.ts }));
 }
 
-function getUserProfile() {
-  const moodData = storageGetAll('moodData');
-  const conversations = storageGetAll('conversations');
-  const userName = storageGet('userName', null);
-  const allUserMessages = [];
-  conversations.forEach(conv => {
-    if (conv.messages) {
-      conv.messages.forEach(msg => {
-        if (msg.role === 'user') allUserMessages.push(msg.content);
-      });
+/* ---------- persist transcript only when opt-in ---------- */
+function maybePersistTranscript(conv){
+  if (STATE.settings.persistTranscripts) {
+    persistNow();
+  } else {
+    // keep conv in memory only; persist metadata (risk, updatedAt) without messages
+    const meta = {
+      id: conv.id, title: conv.title, risk: conv.risk,
+      created: conv.created, updatedAt: conv.updatedAt,
+      pinned: conv.pinned, archived: conv.archived,
+      summary: conv.summary, _welcomed: conv._welcomed,
+      messages: []
+    };
+    const idx = STATE.conversations.findIndex(c=>c.id===conv.id);
+    if (idx >= 0) {
+      // write metadata-only copy to storage without mutating in-memory conv
+      const clone = JSON.parse(JSON.stringify(STATE));
+      clone.conversations = clone.conversations.map(c =>
+        c.id === conv.id ? { ...meta } : c
+      );
+      DB.save(clone);
     }
-  });
-  const triggerWords = ['byibura', 'guhangayika', 'ubwoba', 'umujinya', 'agahinda', 'stress', 'trauma', 'ptsd', 'jenoside', '1994'];
-  const triggers = triggerWords.filter(word =>
-    allUserMessages.some(msg => msg.toLowerCase().includes(word))
-  );
-  const goalPatterns = ['ngomba', 'ndashaka', 'nshaka', 'nifuza', 'nzageraho'];
-  const goals = [];
-  allUserMessages.forEach(msg => {
-    if (goalPatterns.some(p => msg.toLowerCase().includes(p))) {
-      const sentences = msg.split(/[.?!]/);
-      sentences.forEach(s => {
-        if (goalPatterns.some(p => s.toLowerCase().includes(p)) && s.length > 5) {
-          goals.push(s.trim());
-        }
-      });
+  }
+}
+
+/* ============================================================
+   SEND / STREAM / REGENERATE / EDIT
+============================================================ */
+async function handleSend(e){
+  e && e.preventDefault();
+  const text = UI.input.value.trim();
+  if (!text) return;
+  if (CURRENT_ABORT) { CURRENT_ABORT.abort(); }
+  UI.input.value = '';
+  UI.input.style.height = 'auto';
+  UI.composer.classList.remove('has-text');
+  UI.status.textContent = '● Aratekereza...';
+  addMessage('user', text, null);
+  const conv = ensureConversation();
+  conv.messages.push({ role:'user', text, ts:now() });
+  conv.updatedAt = now();
+  if (!conv.title || conv.title==='Ikiganiro') conv.title = History.deriveTitle(conv);
+  maybePersistTranscript(conv);
+  await streamReply(conv, text);
+}
+
+async function streamReply(conv, userText){
+  const history = conv.messages.filter(m=>m.role==='user'||m.role==='ai')
+    .slice(0,-1).map(m=>({role:m.role, text:m.text}));
+  const risk = assessRisk(userText);
+  logRisk(userText, risk);
+  const knowledge = retrieveKB(userText);
+  const recentTopics = [...new Set(history.slice(-6).flatMap(m => detectEmotions(m.text)))];
+  const summary = summarizeOld(conv);
+  const sys = buildSystemPrompt({ risk, recentTopics, knowledge, summary });
+
+  // CRISIS FAST-PATH: skip the model entirely, persist the card as state
+  if (risk >= 3) {
+    const text = 'Ndumva ko ibintu bishobora kuba bikomeye cyane kuri wowe muri iki gihe. Ntabwo uri wenyine. Nyamuneka vugana n\'umuntu wizeye ako kanya cyangwa hamagara 112.';
+    addMessage('system-crisis', text, 3);
+    conv.messages.push({ role:'system-crisis', text, ts:now(), risk:3 });
+    conv.risk = 3;
+    conv.updatedAt = now();
+    maybePersistTranscript(conv);
+    UI.status.textContent = '● Yiteguye kukumva';
+    renderConvList();
+    return;
+  }
+
+  const thinking = document.createElement('div');
+  thinking.className = 'thinking';
+  thinking.setAttribute('role','status');
+  thinking.innerHTML = '<div class="thinking-dots"><i></i><i></i><i></i></div> TYAZA aratekereza...';
+  UI.messages.appendChild(thinking);
+  UI.messages.scrollTop = UI.messages.scrollHeight;
+
+  let aiEl = null;
+  let aborted = false;
+  let partial = '';
+  CURRENT_ABORT = { abort: ()=>{ aborted = true; } };
+  UI.composer.classList.add('busy');
+
+  try {
+    const reply = await callModelStream(sys, history, userText, (full)=>{
+      if (aborted) return;
+      partial = full;
+      if (!aiEl) { thinking.remove(); aiEl = addMessage('ai', '', risk); CURRENT_AI_EL = aiEl; aiEl.classList.add('cursor'); }
+      aiEl.querySelector('.body').innerHTML = esc(full).replace(/\n/g,'<br>');
+      UI.messages.scrollTop = UI.messages.scrollHeight;
+    });
+    thinking.remove();
+    if (!aiEl) { aiEl = addMessage('ai', reply, risk); }
+    else aiEl.classList.remove('cursor');
+    let finalReply = aborted ? partial : reply;
+    if (!finalReply) finalReply = localFallback(userText, risk, knowledge);
+    if (risk === 2 && !/(112|kigo nderabuzima|inzobere|umuntu wizeye)/i.test(finalReply)) {
+      finalReply += '\n\nNiba ubishaka, dushobora kuganira ku bufasha bw\'abantu bari hafi yawe.';
+      if (aiEl) aiEl.querySelector('.body').innerHTML = esc(finalReply).replace(/\n/g,'<br>');
     }
-  });
-  const cutoff = Date.now() - (30 * 86400000);
-  const recentMoods = moodData.filter(m => m.timestamp >= cutoff);
-  const avgMood = recentMoods.length > 0 ?
-    recentMoods.reduce((a, b) => a + b.mood, 0) / recentMoods.length :
-    0;
-  const uniqueDays = new Set();
-  moodData.forEach(m => {
-    uniqueDays.add(new Date(m.timestamp).toDateString());
-  });
-  const activeDays = uniqueDays.size;
-  const sessionCount = conversations.length || 1;
-  const totalMessages = conversations.reduce((acc, c) => acc + (c.messages ? c.messages.length : 0), 0);
-  const engagement = totalMessages > 0 ? Math.min(totalMessages / 5, 100) : 0;
-  return {
-    userName,
-    sessionCount,
-    moodEntries: moodData.length,
-    activeDays,
-    avgMood,
-    triggers,
-    goals: goals.slice(0, 5),
-    totalMessages,
-    engagement: Math.round(engagement),
-    recentMoods: recentMoods.slice(-7)
+    conv.messages.push({ role:'ai', text:finalReply, ts:now(), risk });
+    conv.risk = Math.max(conv.risk||0, risk);
+    conv.updatedAt = now();
+    maybePersistTranscript(conv);
+    renderConvList();
+    // TTS is OFF by default and only runs when user explicitly enables it
+    if (STATE.settings.tts === true) speakReply(finalReply);
+  } catch (err) {
+    thinking.remove();
+    if (aiEl) aiEl.remove();
+    const msg = err.message === 'PUTER_AUTH'
+      ? '⚠️ Nyamuneka injira muri Puter mbere yo kuganira na TYAZA.'
+      : err.message === 'RATE_LIMIT'
+      ? '⚠️ TYAZA yarakoreshejwe cyane. Tegereza akanya gato.'
+      : localFallback(userText, risk, knowledge);
+    addMessage('ai', msg, risk);
+    conv.messages.push({ role:'ai', text:msg, ts:now(), risk });
+    conv.updatedAt = now();
+    maybePersistTranscript(conv);
+    toast('Habaye ikibazo. Ongera ugerageze.', 'error');
+  } finally {
+    CURRENT_ABORT = null;
+    CURRENT_AI_EL = null;
+    UI.status.textContent = '● Yiteguye kukumva';
+    UI.composer.classList.remove('busy');
+  }
+}
+
+async function regenerateLast(){
+  const conv = ensureConversation();
+  const lastAiIdx = [...conv.messages].reverse().findIndex(m=>m.role==='ai'||m.role==='system-crisis');
+  if (lastAiIdx < 0) return;
+  const realIdx = conv.messages.length - 1 - lastAiIdx;
+  const lastUser = [...conv.messages].slice(0, realIdx).reverse().find(m=>m.role==='user');
+  if (!lastUser) return;
+  conv.messages.splice(realIdx);
+  maybePersistTranscript(conv);
+  renderHistoryToDOM();
+  await streamReply(conv, lastUser.text);
+}
+
+function editUserMessage(el, oldText, ts){
+  const conv = ensureConversation();
+  const idx = conv.messages.findIndex(m=>m.ts===ts && m.role==='user');
+  if (idx < 0) return;
+  const wrap = document.createElement('div');
+  wrap.style.cssText = 'width:100%';
+  wrap.innerHTML = `<textarea style="width:100%;min-height:60px;border-radius:12px;padding:10px;border:1px solid var(--pink);background:#09061b">${esc(oldText)}</textarea>
+    <div style="display:flex;gap:6px;margin-top:6px;justify-content:flex-end">
+      <button type="button" data-act="cancel" style="border:1px solid var(--line);background:transparent;border-radius:8px;padding:6px 12px;font-size:11px">Hagarika</button>
+      <button type="button" data-act="save" style="border:0;background:var(--purple);border-radius:8px;padding:6px 12px;font-size:11px;font-weight:700">Bika & Ongera</button>
+    </div>`;
+  el.replaceWith(wrap);
+  wrap.querySelector('[data-act="cancel"]').onclick = ()=> renderHistoryToDOM();
+  wrap.querySelector('[data-act="save"]').onclick = async ()=>{
+    const newText = wrap.querySelector('textarea').value.trim();
+    if (!newText) return;
+    const branchId = History.branch(conv.id, idx - 1);
+    if (branchId) {
+      const b = History.byId(branchId);
+      b.messages.push({ role:'user', text:newText, ts:now() });
+      b.title = History.deriveTitle(b);
+      b.updatedAt = now();
+      maybePersistTranscript(b);
+      STATE.activeConv = branchId;
+      persistNow();
+      renderPage('chat');
+      await streamReply(b, newText);
+    } else {
+      conv.messages[idx].text = newText;
+      conv.messages = conv.messages.slice(0, idx+1);
+      conv.updatedAt = now();
+      maybePersistTranscript(conv);
+      renderHistoryToDOM();
+      await streamReply(conv, newText);
+    }
   };
 }
 
-function updateMemoryStats() {
-  const profile = getUserProfile();
-  document.getElementById('statSessions').textContent = profile.sessionCount;
-  document.getElementById('statMoods').textContent = profile.moodEntries;
-  document.getElementById('statActiveDays').textContent = profile.activeDays;
-  const riskCount = Object.values(state.riskFlags).filter(v => v).length;
-  const riskEmoji = riskCount === 0 ? '✅' : riskCount === 1 ? '⚠️' : '🚨';
-  document.getElementById('statRiskLevel').textContent = riskEmoji;
-}
+/* ============================================================
+   PAGES
+============================================================ */
+const PAGES = {
+  home: () => `
+    <h1>Murakaza kuri TYAZA</h1>
+    <p>TYAZA ni umugenzi wawe mu buzima bwo mu mutima. Mu Kinyarwanda nyakuri.</p>
+    <div class="v9grid">
+      <button class="v9tile" data-nav="chat"><b>◉</b><strong>Ganira na TYAZA</strong><small>Vuga ibikuri ku mutima</small></button>
+      <button class="v9tile" data-nav="wellness"><b>♡</b><strong>Ubuzima bwanjye</strong><small>Mood n'amateka</small></button>
+      <button class="v9tile" data-nav="journal"><b>✎</b><strong>Ikiganiro cyawe</strong><small>Kwandika mu ibanga</small></button>
+      <button class="v9tile" data-nav="breathe"><b>◯</b><strong>Guhumeka</strong><small>Gutuza umubiri</small></button>
+      <button class="v9tile" data-nav="help"><b>✚</b><strong>Shaka ubufasha</strong><small>Abantu n'ahantu</small></button>
+      <button class="v9tile" data-nav="settings"><b>⚙</b><strong>Igenzura</strong><small>Export, delete</small></button>
+    </div>
+    <div class="v9hero"><h2>TYAZA ntigomba gusubiza gusa.</h2><p>Igomba kubanza kumva.</p><button data-nav="chat">Tangira ikiganiro →</button></div>`,
 
-function detectEmotion(text) {
-  const lower = text.toLowerCase();
-  for (const pattern of TYAZA_DATASET.crisis.patterns) {
-    if (lower.includes(pattern.toLowerCase())) return { type: 'crisis' };
-  }
-  for (const pattern of TYAZA_DATASET.genocide.patterns) {
-    if (lower.includes(pattern.toLowerCase())) return { type: 'genocide' };
-  }
-  for (const pattern of TYAZA_DATASET.emotions.about_company.patterns) {
-    if (lower.includes(pattern.toLowerCase())) return { type: 'about_company' };
-  }
-  for (const pattern of TYAZA_DATASET.emotions.about_ceo.patterns) {
-    if (lower.includes(pattern.toLowerCase())) return { type: 'about_ceo' };
-  }
-  for (const pattern of TYAZA_DATASET.emotions.greeting.patterns) {
-    if (lower.includes(pattern.toLowerCase())) return { type: 'greeting' };
-  }
-  for (const [emotion, data] of Object.entries(TYAZA_DATASET.emotions)) {
-    if (emotion === 'greeting' || emotion === 'about_company' || emotion === 'about_ceo') continue;
-    for (const pattern of data.patterns) {
-      if (lower.includes(pattern.toLowerCase())) return { type: emotion };
-    }
-  }
-  const nameMatch = text.match(/^(?:ndi|nitwa|izina ryanjye|my name is|i'?m|i am|jye|jewe|je m'appelle|je suis|mon nom est)\s+([A-Za-zÀ-ÖØ-öø-ÿ\-']{2,20})\b/i);
-  if (nameMatch) {
-    const name = nameMatch[1].trim();
-    const excludedNames = [
-      'having', 'havings', 'have', 'has', 'had',
-      'ptsd', 'trauma', 'stress', 'anxiety', 'depression',
-      'sad', 'happy', 'angry', 'tired', 'hungry', 'sleepy',
-      'good', 'bad', 'fine', 'okay', 'ok', 'great', 'terrible',
-      'wonderful', 'horrible', 'amazing', 'awful', 'well',
-      'hello', 'hi', 'muraho', 'mwaramutse', 'amakuru', 'bite',
-      'sawubona', 'neza', 'cyane', 'rwanda', 'kivura', 'labs',
-      'tyaza', 'murakoze', 'ndabashimiye', 'ndishimiye',
-      'mbabaye', 'agahinda', 'ndababaye', 'ndumva nabi', 'umutima',
-      'ndarakaye', 'uburakari', 'ndarakajwe', 'umujinya',
-      'ubwoba', 'guhangayika', 'ndatinya', 'ndahangayitse', 'gutinya',
-      'kwigunga', 'ndi njyenyine', 'nta muntu', 'wenyine',
-      'ndushye', 'ndarambiwe', 'umunaniro', 'ndacitse intege', 'naniwe',
-      'tyaza', 'uri', 'ndi'
+  chat: () => { showChat(); return ''; },
+
+  history: () => {
+    const s = History.stats();
+    return `<h1>Amateka y'ibiganiro</h1>
+      <p>Reba, shakisha, koporora cyangwa siba ibiganiro byawe byose.</p>
+      <div class="v9stat">
+        <div><strong>${s.conversations}</strong><small>Ibiganiro</small></div>
+        <div><strong>${s.messages}</strong><small>Ubutumwa</small></div>
+        <div><strong>${s.activeDays}</strong><small>Iminsi</small></div>
+        <div><strong>${s.risky}</strong><small>Ibiganiro bikomeye</small></div>
+      </div>
+      <div class="v9section">
+        <input id="histSearch" type="search" placeholder="Shakisha mu biganiro..." style="width:100%;margin-bottom:10px" autocomplete="off">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+          <button class="v9badge" data-filter="all" aria-pressed="true">Byose</button>
+          <button class="v9badge" data-filter="pinned" aria-pressed="false">Bifashwe</button>
+          <button class="v9badge" data-filter="risky" aria-pressed="false">Bikomeye</button>
+          <button class="v9badge" data-filter="archived" aria-pressed="false">Byabitswe</button>
+        </div>
+        <div id="histList"></div>
+      </div>`;
+  },
+
+  wellness: () => {
+    const moods = STATE.moods.slice(-14);
+    const bars = moods.length ? moods.map(m=>{
+      const h = ({low:20,ok:50,good:80,great:100}[m.mood]||40);
+      return `<div class="v9chart-bar" style="height:${h}%" title="${fmtDate(m.ts)} · ${m.mood}${m.note?' · '+esc(m.note):''}"></div>`;
+    }).join('') : '<div class="v9empty">Nta mood yanditswe.</div>';
+    const avg = moods.length ? (moods.reduce((s,m)=>s+({low:1,ok:2,good:3,great:4}[m.mood]||2),0)/moods.length).toFixed(1) : '—';
+    const todayKey = new Date().toDateString();
+    const todayDone = moods.some(m=>new Date(m.ts).toDateString()===todayKey);
+    const riskTimeline = STATE.conversations.flatMap(c =>
+      c.messages.filter(m=>m.risk>=2).map(m=>({ts:m.ts, risk:m.risk, convId:c.id}))
+    ).slice(-10);
+    const moodNotes = STATE.moods.filter(m=>m.note).slice(-5).reverse();
+    return `<h1>Ubuzima bwanjye</h1><p>Reba uko wumva ugiye.</p>
+      <div class="v9stat">
+        <div><strong>${STATE.streak?.count||0}</strong><small>Iminsi y'urukurikirane</small></div>
+        <div><strong>${avg}</strong><small>Impuzandengo (1–4)</small></div>
+        <div><strong>${moods.length}</strong><small>Mood zanditswe</small></div>
+      </div>
+      <div class="v9section"><h2>Uko wumva uyu munsi? ${todayDone?'<span class="v9badge ok">Byabitswe</span>':''}</h2>
+      <div class="v9moods" id="moodPicker">
+        <button data-mood="low" aria-pressed="false">😞</button>
+        <button data-mood="ok" aria-pressed="false">😐</button>
+        <button data-mood="good" aria-pressed="false">🙂</button>
+        <button data-mood="great" aria-pressed="false">😊</button>
+      </div>
+      <input id="moodNote" placeholder="Ushobora kwandika inyito (si ngombwa)..." style="width:100%;margin-top:6px">
+      </div>
+      <div class="v9section"><h2>Imbonezamubano (iminsi 14)</h2><div class="v9chart">${bars}</div></div>
+      ${moodNotes.length?`<div class="v9section"><h2>Inyito za vuba</h2>${moodNotes.map(m=>`<div class="v9entry"><small>${fmtDate(m.ts)} · ${m.mood}</small><br>${esc(m.note)}</div>`).join('')}</div>`:''}
+      ${riskTimeline.length?`<div class="v9section"><h2>Ibiganiro bikomeye</h2>${riskTimeline.map(r=>`<div class="v9entry" data-open="${r.convId||''}" style="cursor:pointer"><small>${fmtDate(r.ts)} ${fmtTime(r.ts)}</small> <span class="risk-pill risk-${r.risk}">${RISK[r.risk].label}</span></div>`).join('')}</div>`:''}`;
+  },
+
+  journal: () => {
+    const prompts = [
+      'Uyu munsi numva...','Ikintu kimwe nshimira ni...','Ikintu kimwe kinkomeretsa ni...',
+      'Nifuza ko...','Umuntu nkunda ni...','Ikintu cyampaye imbaraga uyu munsi...',
+      'Inzozi zanjye ni...','Icyo nakora ejo ni...','Ijambo rimwe nkunda ni...',
+      'Uko nifuza kumererwa ejo...','Ikintu cyanteye isoni ni...','Icyo nize uyu munsi ni...',
+      'Umuntu wishimira ni...','Ikintu kituma nseka ni...','Ahantu nifuza kuba...',
+      'Ikintu nifuza kwibagirwa...','Ikintu nifuza kwibuka...','Uko nabona ubuzima...',
+      'Icyo nifuza guhindura ni...','Ikintu cyankoze neza ni...','Uko numva umubiri wanjye...',
+      'Ijambo ry\'Abanyarwanda rikunze kunsiga ni...','Ikintu nize ku babyeyi banjye...',
+      'Uko nifuza kugirira abandi...','Ikintu kigenda neza mu buzima bwanjye...',
+      'Ikintu kigenda nabi...','Icyo nifuza gusaba...','Uko nabona ejo...',
+      'Ikintu cyanteye ubwoba ni...','Ikintu cyampaye amahoro ni...'
     ];
-    if (name.length >= 2 && !excludedNames.includes(name.toLowerCase())) {
-      return { type: 'name', name: name };
-    }
+    const prompt = prompts[Math.floor(Math.random()*prompts.length)];
+    return `<h1>Ikiganiro cyawe</h1><p>Wandike ibikuri ku mutima. Byose bibikwa hano.</p>
+      <div class="v9section">
+        <div class="v9prompt">"${prompt}"</div>
+        <textarea id="journalInput" rows="5" placeholder="${prompt}" style="width:100%"></textarea>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px">
+          <small class="v9note" id="journalCount">0 amagambo</small>
+          <button id="journalSave" style="border:0;background:var(--purple);color:white;border-radius:10px;padding:10px 16px;font-weight:700">Bika</button>
+        </div>
+      </div>
+      <div class="v9section">
+        <input id="journalSearch" type="search" placeholder="Shakisha mu byanditswe..." style="width:100%;margin-bottom:10px" autocomplete="off">
+        <div id="journalList"></div>
+      </div>`;
+  },
+
+  breathe: () => `<h1>Guhumeka</h1><p>Guhumeka buhoro bifasha umubiri gutuzuka.</p>
+    <div class="v9section" style="text-align:center">
+      <div class="v9moods" style="justify-content:center">
+        <button data-pattern="box" aria-pressed="true">4-4-4-4</button>
+        <button data-pattern="478" aria-pressed="false">4-7-8</button>
+        <button data-pattern="calm" aria-pressed="false">4-6</button>
+      </div>
+      <div class="v9breath" id="breathCircle">Humeka<small>Tangira</small></div>
+      <div style="display:flex;gap:10px;justify-content:center;align-items:center;margin-top:10px">
+        <button id="breathToggle" style="border:0;background:var(--purple);color:white;border-radius:10px;padding:10px 18px;font-weight:700">Tangira</button>
+        <span class="v9note" id="breathTimer">0:00</span>
+      </div>
+    </div>`,
+
+  help: () => `<h1>Shaka ubufasha</h1><p>Niba uri mu kaga, hamagara 112.</p>
+    <div class="v9section v9crisis"><h2>🚨 Akaga</h2>
+      <p><a href="tel:112"><strong>112</strong></a> — Polisi n'ubutabazi</p>
+      <button id="call112" style="border:0;background:#fff;color:#5a1226;border-radius:10px;padding:8px 14px;font-weight:800;margin-top:6px">📞 Hamagara 112</button>
+      <div class="v9prompt" style="margin-top:10px">"Muraho, ndumva ntagishoboye, ndashaka ubufasha."</div>
+    </div>
+    <div class="v9section"><h2>🏥 Ibitaro</h2>
+      <p><strong>CARAES Ndera</strong> — <a href="tel:+250252254050">+250 252 254 050</a></p>
+      <p>Cyangwa jya ku kigo nderabuzima gikwegereye.</p></div>
+    <div class="v9section"><h2>💬 Kuganira</h2>
+      <p><strong>ARCT</strong> — <a href="tel:+250788300380">+250 788 300 380</a></p>
+      <p>Vugana n'umuntu wizeye: umuryango, inshuti, umujyanama.</p>
+      <button id="shareTranscript" style="border:1px solid var(--line);background:transparent;border-radius:10px;padding:8px 14px;font-weight:700;margin-top:6px">Koporora ikiganiro cya vuba</button>
+    </div>`,
+
+  settings: () => `<h1>Igenzura</h1>
+    <div class="v9section"><h2>🔑 Puter Auth</h2>
+      <p class="v9note">TYAZA ikoresha Puter. Injira muri Puter kugira ngo ukoreshe AI.</p>
+      <p class="v9note" id="authState">${puterReady()?'<span class="v9badge ok">Winjiye</span>':'<span class="v9badge warn">Ntiwinjiye</span>'}</p>
+      <button id="puterSignIn" style="border:0;background:var(--purple);color:white;border-radius:10px;padding:10px 16px;font-weight:700;margin-top:8px">Injira muri Puter</button>
+      <button id="puterSignOut" style="border:1px solid var(--line);background:transparent;border-radius:10px;padding:10px 16px;font-weight:700;margin-top:8px;margin-left:8px">Sohoka</button>
+    </div>
+    <div class="v9section"><h2>🗣️ Ijwi</h2>
+      <label><input type="checkbox" id="ttsToggle" ${STATE.settings.tts?'checked':''}> Koresha ijwi (TTS) ku bisubizo <span class="v9note">(birazima ubu)</span></label>
+      <label>Izina ryawe: <input id="nameInput" value="${esc(STATE.settings.name||'')}" placeholder="Izina"></label>
+    </div>
+    <div class="v9section"><h2>💾 Amakuru</h2>
+      <label><input type="checkbox" id="persistTranscripts" ${STATE.settings.persistTranscripts?'checked':''}> Bika ibiganiro byose kuri device <span class="v9note">(ntibishobora gusubizwa)</span></label>
+      <p class="v9note">Iyo bidashyizweho, ibiganiro bibikwa mu mutwe gusa — bishira iyo ufunze tab. Amakuru y'ingenzi (mood, journal, risk) abikwa.</p>
+      <button id="exportBtn" style="border:1px solid var(--line);background:#ffffff08;border-radius:10px;padding:10px 16px;font-weight:700;margin-top:8px">Export JSON</button>
+      <button id="exportErrors" style="border:1px solid var(--line);background:#ffffff08;border-radius:10px;padding:10px 16px;font-weight:700;margin-top:8px;margin-left:8px">Export errors</button>
+    </div>
+    <div class="v9section"><h2>🗑️ Delete</h2>
+      <button id="deleteBtn" style="border:1px solid #ff4d6d88;background:#ff4d6d22;color:#ff8fa3;border-radius:10px;padding:10px 16px;font-weight:700">Siba byose</button>
+    </div>
+    <div class="v9section"><h2>ℹ️ Kuhindura</h2>
+      <p class="v9note">TYAZA v4 · schema ${SCHEMA}</p>
+    </div>`
+};
+
+function renderPage(name){
+  if (!PAGES[name]) name = 'home';
+  $$('.nav-item').forEach(b=>b.classList.toggle('active', b.dataset.page===name));
+  if (name==='chat') { showChat(); return; }
+  UI.chat.hidden = true; UI.page.hidden = false;
+  try {
+    UI.page.innerHTML = PAGES[name]();
+    bindPage(name);
+  } catch (err) {
+    console.error(err);
+    UI.page.innerHTML = '<h1>Habaye ikibazo</h1><p>Ongera ugerageze.</p>';
   }
-  const rareWords = Object.keys(TYAZA_DATASET.rareWords);
-  for (const word of rareWords) {
-    if (lower.includes(word.toLowerCase())) {
-      return { type: 'rare_word', word: word };
-    }
-  }
-  return null;
+  if (location.hash !== '#/'+name) history.replaceState(null,'','#/'+name);
+  UI.page.focus();
+}
+function showChat(){
+  UI.page.hidden = true; UI.chat.hidden = false;
+  renderHistoryToDOM();
+  renderConvList();
+  UI.input.focus();
+  if (location.hash !== '#/chat') history.replaceState(null,'','#/chat');
 }
 
-function generateResponse(userInput) {
-  const detection = detectEmotion(userInput);
-  if (detection && detection.type === 'rare_word') {
-    const word = detection.word;
-    const meaning = TYAZA_DATASET.rareWords[word] || "ikintu cyihariye";
-    const f = new AIResponseFormatter();
-    f.addTitle(`📖 "**${word}**"`);
-    f.addParagraph(`Iryo jambo risobanura: *${meaning}*.`);
-    f.addParagraph("Ni jambo ry'ikinyarwanda gikomeye, rikoreshwa mu mvugo y'umuco nyarwanda.");
-    const proverbs = Object.keys(TYAZA_DATASET.proverbs);
-    const randomProverb = proverbs[Math.floor(Math.random() * proverbs.length)];
-    f.addProverb(randomProverb, TYAZA_DATASET.proverbs[randomProverb]);
-    f.addParagraph("Waba ufite ikindi ushaka kuvuga?");
-    f.addEmphasis(TYAZA_MISSION.tagline, "italic");
-    return {
-      sections: f.build(),
-      html: f.renderHTML(),
-      markdown: f.renderMarkdown(),
-      userName: null
+let historyFilter = 'all';
+let historyQuery = '';
+let journalQuery = '';
+
+function bindPage(name){
+  if (name==='home') $$('[data-nav]', UI.page).forEach(el=>el.onclick=()=>renderPage(el.dataset.nav));
+  if (name==='history') bindHistory();
+  if (name==='wellness') {
+    $$('#moodPicker button', UI.page).forEach(b=>b.onclick=()=>{
+      const note = $('#moodNote', UI.page)?.value.trim() || '';
+      STATE.moods.push({ts:now(), mood:b.dataset.mood, note});
+      const today = new Date().toDateString();
+      const last = STATE.streak?.last;
+      if (last !== today) {
+        const yest = new Date(Date.now()-86400000).toDateString();
+        STATE.streak = { last: today, count: last===yest ? (STATE.streak.count||0)+1 : 1 };
+      }
+      persistNow();
+      toast('Mood yabitswe ✓','ok');
+      renderPage('wellness');
+    });
+    $$('[data-open]', UI.page).forEach(el=>el.onclick=()=>{
+      if (!el.dataset.open) return;
+      STATE.activeConv = el.dataset.open; persistNow();
+      renderPage('chat');
+    });
+  }
+  if (name==='journal') {
+    const inp = $('#journalInput', UI.page);
+    const count = $('#journalCount', UI.page);
+    inp?.addEventListener('input', ()=>{ count.textContent = inp.value.trim().split(/\s+/).filter(Boolean).length + ' amagambo'; });
+    $('#journalSave', UI.page).onclick = ()=>{
+      const t = inp.value.trim(); if (!t) return;
+      STATE.journal.push({id:uid(), ts:now(), text:t});
+      persistNow();
+      inp.value=''; count.textContent='0 amagambo';
+      renderJournalList();
+      toast('Byabitswe ✓','ok');
+    };
+    $('#journalSearch', UI.page)?.addEventListener('input', debounce(e=>{ journalQuery = e.target.value; renderJournalList(); }, 150));
+    renderJournalList();
+  }
+  if (name==='breathe') bindBreathe();
+  if (name==='help') {
+    $('#call112', UI.page)?.addEventListener('click', ()=>{
+      if (confirm('Hamagara 112 ubu?')) location.href = 'tel:112';
+    });
+    $('#shareTranscript', UI.page)?.addEventListener('click', ()=>{
+      const c = History.sorted()[0];
+      if (!c) { toast('Nta kiganiro kirimo.','error'); return; }
+      const md = History.toMarkdown(c.id);
+      navigator.clipboard?.writeText(md).then(()=>toast('Byakopowe ✓','ok')).catch(()=>toast('Ntibyashobotse','error'));
+    });
+  }
+  if (name==='settings') {
+    $('#puterSignIn', UI.page).onclick = async ()=>{
+      try { await puter.auth.signIn(); toast('Winjiye ✓','ok'); renderPage('settings'); }
+      catch { toast('Kwinjira byanze','error'); }
+    };
+    $('#puterSignOut', UI.page).onclick = ()=>{
+      try { puter.auth.signOut(); toast('Wasohotse','ok'); renderPage('settings'); }
+      catch { toast('Ntibyashobotse','error'); }
+    };
+    $('#ttsToggle', UI.page).onchange = e=>{ STATE.settings.tts = e.target.checked; persistNow(); };
+    $('#persistTranscripts', UI.page).onchange = e=>{
+      STATE.settings.persistTranscripts = e.target.checked;
+      persistNow();
+      toast(e.target.checked ? 'Bika ibiganiro byose — byashyizweho' : 'Ntibika ibiganiro — byashyizweho', 'ok');
+    };
+    $('#nameInput', UI.page).onchange = e=>{ STATE.settings.name = e.target.value.trim(); persistNow(); };
+    $('#exportBtn', UI.page).onclick = ()=>{
+      const blob = new Blob([JSON.stringify(STATE,null,2)],{type:'application/json'});
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `tyaza-export-${new Date().toISOString().slice(0,10)}.json`;
+      a.click();
+    };
+    $('#exportErrors', UI.page).onclick = ()=>{
+      const blob = new Blob([JSON.stringify(STATE.errors||[],null,2)],{type:'application/json'});
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `tyaza-errors-${new Date().toISOString().slice(0,10)}.json`;
+      a.click();
+    };
+    $('#deleteBtn', UI.page).onclick = ()=>{
+      if (confirm('Gusiba amakuru yose? Ntibishobora gusubizwa.')) { DB.reset(); location.reload(); }
     };
   }
-  if (detection && detection.type === 'name') {
-    state.userName = detection.name;
-    storageSet('userName', state.userName);
-    const f = TYAZA_DATASET.emotions.greeting.generate();
-    return {
-      sections: f.build(),
-      html: f.renderHTML(),
-      markdown: f.renderMarkdown(),
-      userName: detection.name
-    };
-  }
-  if (detection && detection.type === 'crisis') {
-    const f = TYAZA_DATASET.crisis.generate();
-    return {
-      sections: f.build(),
-      html: f.renderHTML(),
-      markdown: f.renderMarkdown(),
-      userName: null
-    };
-  }
-  if (detection && detection.type === 'genocide') {
-    const f = TYAZA_DATASET.genocide.generate();
-    return {
-      sections: f.build(),
-      html: f.renderHTML(),
-      markdown: f.renderMarkdown(),
-      userName: null
-    };
-  }
-  if (detection && detection.type === 'about_company') {
-    const f = TYAZA_DATASET.emotions.about_company.generate();
-    return {
-      sections: f.build(),
-      html: f.renderHTML(),
-      markdown: f.renderMarkdown(),
-      userName: null
-    };
-  }
-  if (detection && detection.type === 'about_ceo') {
-    const f = TYAZA_DATASET.emotions.about_ceo.generate();
-    return {
-      sections: f.build(),
-      html: f.renderHTML(),
-      markdown: f.renderMarkdown(),
-      userName: null
-    };
-  }
-  if (detection && detection.type && TYAZA_DATASET.emotions[detection.type]) {
-    const f = TYAZA_DATASET.emotions[detection.type].generate();
-    return {
-      sections: f.build(),
-      html: f.renderHTML(),
-      markdown: f.renderMarkdown(),
-      userName: null
-    };
-  }
-  const f = new AIResponseFormatter();
-  const userName = state.userName || '';
-  const namePrefix = userName ? `${userName}, ` : '';
-  f.addTitle("💙 Urakoze kundekera");
-  f.addParagraph(`${namePrefix}Ndumva ibyo uvuga. TYAZA ni AI ivuga, yumva, kandi ikafasha mu Kinyarwanda.`);
-  f.addParagraph(`TYAZA yakozwe na **KIVURA LABS**, uruganda rushinzwe na **Yves Hirwa Tuyishime**. Ijambo rye ni: *"${COMPANY_INFO.quote}"*.`);
-  f.addParagraph(`**${TYAZA_MISSION.tagline}**`);
-  const proverbs = Object.keys(TYAZA_DATASET.proverbs);
-  const randomProverb = proverbs[Math.floor(Math.random() * proverbs.length)];
-  f.addProverb(randomProverb, TYAZA_DATASET.proverbs[randomProverb]);
-  let questions = [
-    "Wumva ute ubu?",
-    "Wambwira byinshi kuri byo?"
-  ];
-  if (state.messages.length > 3) {
-    const followUps = TYAZA_DATASET.followUpQuestions;
-    const randomFollowUp = followUps[Math.floor(Math.random() * followUps.length)];
-    questions.push(randomFollowUp);
-  }
-  if (state.messages.some(m =>
-    m.role === 'user' &&
-    ['ubwoba', 'guhangayika', 'ndatinya', 'stress'].some(w => m.content.toLowerCase().includes(w))
-  )) {
-    const techniques = TYAZA_DATASET.calmingTechniques;
-    const randomTechnique = techniques[Math.floor(Math.random() * techniques.length)];
-    f.addParagraph(`💡 Gerageza: ${randomTechnique}`);
-  }
-  f.addList(questions);
-  f.addEmphasis(TYAZA_MISSION.tagline, "italic");
-  return {
-    sections: f.build(),
-    html: f.renderHTML(),
-    markdown: f.renderMarkdown(),
-    userName: null
+}
+
+function bindHistory(){
+  const list = $('#histList', UI.page);
+  const search = $('#histSearch', UI.page);
+  const render = ()=>{
+    let convs = History.search(historyQuery, { includeArchived: historyFilter==='archived' });
+    if (historyFilter==='pinned') convs = convs.filter(c=>c.pinned);
+    if (historyFilter==='risky')  convs = convs.filter(c=>c.risk>=2);
+    if (historyFilter==='archived') convs = convs.filter(c=>c.archived);
+    else convs = convs.filter(c=>!c.archived);
+    if (!convs.length) {
+      list.innerHTML = `<div class="v9empty">${historyQuery?'Nta kintu kibonetse.':'Nta biganiro biraboneka.'}</div>`;
+      return;
+    }
+    list.innerHTML = convs.map(c=>{
+      const preview = c.messages.slice(-1)[0]?.text?.slice(0,90) || 'Nta butumwa';
+      const riskBadge = c.risk>=2 ? `<span class="risk-pill risk-${c.risk}">${RISK[c.risk].label}</span>` : '';
+      return `<div class="v9entry" data-id="${c.id}" style="padding:12px">
+        <div style="display:flex;justify-content:space-between;align-items:start;gap:8px">
+          <div style="flex:1;min-width:0">
+            <strong style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${c.pinned?'📌 ':''}${esc(c.title)}</strong>
+            <small>${fmtDate(c.updatedAt)} · ${c.messages.length} ubutumwa ${riskBadge}</small>
+            <div style="color:var(--muted);font-size:11px;margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(preview)}</div>
+          </div>
+          <div style="display:flex;gap:4px;flex:none">
+            <button data-act="open" title="Fungura">↗</button>
+            <button data-act="pin" title="${c.pinned?'Kuraho pin':'Pin'}">${c.pinned?'📌':'📍'}</button>
+            <button data-act="rename" title="Hindura izina">✎</button>
+            <button data-act="export" title="Koporora">⬇</button>
+            <button data-act="archive" title="${c.archived?'Gusubiza':'Bika'}">${c.archived?'♻':'🗄'}</button>
+            <button data-act="delete" title="Siba" style="color:#ff6b8a">✕</button>
+          </div>
+        </div>
+      </div>`;
+    }).join('');
+    list.querySelectorAll('[data-act]').forEach(b=>{
+      const id = b.closest('[data-id]').dataset.id;
+      b.onclick = (e)=>{
+        e.stopPropagation();
+        const act = b.dataset.act;
+        if (act==='open') { STATE.activeConv = id; persistNow(); renderPage('chat'); }
+        else if (act==='pin') { History.togglePin(id); render(); }
+        else if (act==='rename') {
+          const c = History.byId(id);
+          const t = prompt('Izina rishya:', c.title);
+          if (t != null) { History.rename(id, t); render(); }
+        }
+        else if (act==='export') {
+          const md = History.toMarkdown(id);
+          const blob = new Blob([md], {type:'text/markdown'});
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = `tyaza-${id}.md`;
+          a.click();
+        }
+        else if (act==='archive') { History.toggleArchive(id); render(); }
+        else if (act==='delete') {
+          if (confirm('Siba ikiganiro burundu?')) { History.remove(id); render(); renderConvList(); }
+        }
+      };
+    });
   };
-}
-
-function loadVoices() {
-  state.voices = state.speechSynthesis.getVoices();
-  if (state.speechSynthesis.onvoiceschanged) {
-    state.speechSynthesis.onvoiceschanged = () => {
-      state.voices = state.speechSynthesis.getVoices();
+  search.addEventListener('input', debounce(e=>{ historyQuery = e.target.value; render(); }, 150));
+  search.addEventListener('change', e=>{ historyQuery = e.target.value; render(); });
+  $$('[data-filter]', UI.page).forEach(b=>{
+    b.onclick = ()=>{
+      historyFilter = b.dataset.filter;
+      $$('[data-filter]', UI.page).forEach(x=>x.setAttribute('aria-pressed', String(x===b)));
+      render();
     };
+  });
+  render();
+}
+
+function renderJournalList(){
+  const el = $('#journalList'); if (!el) return;
+  let items = STATE.journal.slice().reverse();
+  if (journalQuery) {
+    const q = journalQuery.toLowerCase();
+    items = items.filter(j => j.text.toLowerCase().includes(q));
   }
+  if (!items.length) { el.innerHTML = '<div class="v9empty">Nta kintu cyanditswe.</div>'; return; }
+  el.innerHTML = items.map(j=>`
+    <div class="v9entry" data-id="${j.id}">
+      <button class="del" data-del="${j.id}" title="Siba">✕</button>
+      <button class="del" data-tochat="${j.id}" style="right:28px;color:var(--lav)" title="Ganira">💬</button>
+      <small>${fmtDate(j.ts)} · ${fmtTime(j.ts)}</small><br>${esc(j.text)}
+    </div>`).join('');
+  $$('[data-del]', el).forEach(b=>b.onclick=()=>{
+    STATE.journal = STATE.journal.filter(x=>x.id!==b.dataset.del);
+    persistNow(); renderJournalList();
+  });
+  $$('[data-tochat]', el).forEach(b=>b.onclick=()=>{
+    const j = STATE.journal.find(x=>x.id===b.dataset.tochat);
+    if (!j) return;
+    STATE.activeConv = null; persistNow();
+    renderPage('chat');
+    UI.input.value = j.text;
+    UI.input.dispatchEvent(new Event('input'));
+    UI.input.focus();
+  });
 }
-loadVoices();
 
-function speakText(text) {
-  if (!state.speechSynthesis || !text) return;
-  state.speechSynthesis.cancel();
-  const cleanText = text.replace(/<[^>]*>/g, '').replace(/[^\w\s.,!?;:()'-]/g, '').slice(0, 500);
-  if (!cleanText) return;
-  const utterance = new SpeechSynthesisUtterance(cleanText);
-  const voiceName = state.settings.voice;
-  const voice = state.voices.find(v => v.name.includes(voiceName.split(' ')[0]));
-  if (voice) utterance.voice = voice;
-  utterance.rate = state.settings.rate;
-  utterance.pitch = state.settings.pitch;
-  const langMap = { rw: 'rw-RW', fr: 'fr-FR', en: 'en-US' };
-  utterance.lang = langMap[state.detectedLanguage] || 'rw-RW';
-  state.speechSynthesis.speak(utterance);
+/* ---------- BREATHING ---------- */
+let breathTimer = null, breathPattern = 'box', breathActive = false;
+const PATTERNS = {
+  box:  [{label:'Humeka', s:4, cls:'inhale'}, {label:'Fata', s:4, cls:''}, {label:'Sohora', s:4, cls:'exhale'}, {label:'Tegereza', s:4, cls:''}],
+  '478':[{label:'Humeka', s:4, cls:'inhale'}, {label:'Fata', s:7, cls:''}, {label:'Sohora', s:8, cls:'exhale'}],
+  calm: [{label:'Humeka', s:4, cls:'inhale'}, {label:'Sohora', s:6, cls:'exhale'}]
+};
+function bindBreathe(){
+  const circle = $('#breathCircle', UI.page);
+  const toggle = $('#breathToggle', UI.page);
+  const timerEl = $('#breathTimer', UI.page);
+  $$('[data-pattern]', UI.page).forEach(b=>{
+    b.onclick = ()=>{
+      if (breathActive) return;
+      breathPattern = b.dataset.pattern;
+      $$('[data-pattern]', UI.page).forEach(x=>x.setAttribute('aria-pressed', String(x===b)));
+    };
+  });
+  let phase = 0, remaining = 0, elapsed = 0, cycleTimer = null;
+  function tick(){
+    if (!breathActive) return;
+    const pat = PATTERNS[breathPattern];
+    const p = pat[phase];
+    circle.textContent = p.label;
+    const small = document.createElement('small');
+    small.textContent = remaining + 's';
+    circle.appendChild(small);
+    circle.classList.toggle('inhale', p.cls==='inhale');
+    circle.classList.toggle('exhale', p.cls==='exhale');
+    remaining--;
+    elapsed++;
+    if (timerEl) timerEl.textContent = `${Math.floor(elapsed/60)}:${String(elapsed%60).padStart(2,'0')}`;
+    if (remaining < 0) {
+      phase = (phase+1) % pat.length;
+      remaining = pat[phase].s - 1;
+    }
+    cycleTimer = setTimeout(tick, 1000);
+  }
+  function start(){
+    breathActive = true; phase = 0; elapsed = 0;
+    remaining = PATTERNS[breathPattern][0].s - 1;
+    toggle.textContent = 'Hagarika';
+    tick();
+  }
+  function stop(){
+    breathActive = false;
+    clearTimeout(cycleTimer);
+    circle.className = 'v9breath';
+    circle.textContent = 'Humeka';
+    const small = document.createElement('small');
+    small.textContent = 'Tangira';
+    circle.appendChild(small);
+    toggle.textContent = 'Tangira';
+    if (timerEl) timerEl.textContent = '0:00';
+  }
+  toggle.onclick = ()=> breathActive ? stop() : start();
 }
 
-function initSpeechRecognition() {
+/* ============================================================
+   AUDIO SPECTRUM
+============================================================ */
+let audioCtx, analyser, dataArray, rafId, micStream;
+async function startSpectrum(){
+  try {
+    micStream = await navigator.mediaDevices.getUserMedia({ audio:{ echoCancellation:false, noiseSuppression:false } });
+    audioCtx = new AudioContext({ latencyHint:'interactive' });
+    const source = audioCtx.createMediaStreamSource(micStream);
+    analyser = audioCtx.createAnalyser();
+    analyser.fftSize = 2048;
+    source.connect(analyser);
+    const bufferLength = analyser.frequencyBinCount;
+    dataArray = new Uint8Array(bufferLength);
+    const el = $('#spectrum');
+    el.classList.add('active');
+    el.innerHTML = '';
+    const bars = [];
+    for (let i=0; i<32; i++) { const bar=document.createElement('i'); el.appendChild(bar); bars.push(bar); }
+    function draw(){
+      rafId = requestAnimationFrame(draw);
+      analyser.getByteFrequencyData(dataArray);
+      const step = Math.floor(bufferLength/32);
+      bars.forEach((bar,i)=>{ const v=dataArray[i*step]; bar.style.height = Math.max(4,(v/255)*19)+'px'; });
+    }
+    draw();
+    $('#recordLabel').classList.add('active');
+  } catch { toast('Microphone ntabwo yemerewe.','error'); }
+}
+function stopSpectrum(){
+  if (rafId) cancelAnimationFrame(rafId); rafId=null;
+  if (micStream) micStream.getTracks().forEach(t=>t.stop()); micStream=null;
+  if (audioCtx) audioCtx.close(); audioCtx=null;
+  $('#spectrum').classList.remove('active');
+  $('#recordLabel').classList.remove('active');
+}
+
+/* ============================================================
+   VOICE (STT + TTS — TTS is OPT-IN only)
+============================================================ */
+let recognition = null;
+function startSTT(){
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if (!SR) return false;
-  state.speechRecognition = new SR();
-  state.speechRecognition.continuous = false;
-  state.speechRecognition.interimResults = true;
-  state.speechRecognition.lang = 'rw-RW';
-  state.speechRecognition.onstart = () => {
-    state.isListening = true;
-    document.getElementById('voiceBtn').classList.add('listening');
-    document.getElementById('voiceStatus').textContent = '🎤 Mvuga none...';
+  if (!SR) { toast('Speech recognition ntabwo ishyigikiwe.','error'); return; }
+  recognition = new SR();
+  recognition.lang = 'rw-RW';
+  recognition.interimResults = false;
+  recognition.onresult = e => {
+    const t = e.results[0][0].transcript;
+    UI.input.value = t;
+    UI.input.dispatchEvent(new Event('input'));
+    stopSpectrum();
+    $('#micButton').classList.remove('recording');
   };
-  state.speechRecognition.onend = () => {
-    state.isListening = false;
-    document.getElementById('voiceBtn').classList.remove('listening');
-    document.getElementById('voiceStatus').textContent = '';
-  };
-  state.speechRecognition.onresult = (e) => {
-    let transcript = '';
-    for (let i = 0; i < e.results.length; i++) {
-      transcript += e.results[i][0].transcript;
-    }
-    document.getElementById('messageInput').value = transcript;
-    handleInput();
-    if (e.results[0].isFinal) {
-      setTimeout(() => {
-        if (document.getElementById('messageInput').value.trim()) sendMessage();
-      }, 500);
-    }
-  };
-  state.speechRecognition.onerror = () => {
-    state.isListening = false;
-    document.getElementById('voiceBtn').classList.remove('listening');
-    document.getElementById('voiceStatus').textContent = '❌ Mikorofoni yanze.';
-  };
-  return true;
+  recognition.onerror = () => { stopSpectrum(); $('#micButton').classList.remove('recording'); toast('Ntibyashobotse kumva.','error'); };
+  recognition.onend = () => { stopSpectrum(); $('#micButton').classList.remove('recording'); recognition = null; };
+  recognition.start();
+  $('#micButton').classList.add('recording');
+  startSpectrum();
+}
+function stopSTT(){
+  if (recognition) { try { recognition.stop(); } catch {} }
+}
+async function speakReply(text){
+  // Double guard: even if called accidentally, never speaks unless user opted in
+  if (STATE.settings.tts !== true) return;
+  const clean = text.replace(/[*_#`]/g,'').split('\n---\n')[0];
+  if (typeof puter !== 'undefined' && puter.ai?.txt2speech) {
+    try {
+      const audio = await puter.ai.txt2speech(clean, { language:'rw-RW', engine:'neural' });
+      audio.play();
+      return;
+    } catch {}
+  }
+  if ('speechSynthesis' in window) {
+    const u = new SpeechSynthesisUtterance(clean);
+    u.lang = 'rw-RW';
+    const voices = speechSynthesis.getVoices();
+    const v = voices.find(v=>/rw|kin|fr/i.test(v.lang));
+    if (v) u.voice = v;
+    speechSynthesis.speak(u);
+  }
 }
 
-const hasSpeech = initSpeechRecognition();
+/* ============================================================
+   EVENT WIRING
+============================================================ */
+$$('.nav-item').forEach(b=>b.onclick=()=>{
+  renderPage(b.dataset.page);
+  if (window.innerWidth <= 900) UI.app.classList.add('left-hidden');
+});
+$('#newChat').onclick = ()=>{
+  STATE.activeConv = null; persistNow();
+  renderPage('chat');
+  if (window.innerWidth <= 900) UI.app.classList.add('left-hidden');
+};
+$('#toggleLeft').onclick = ()=>UI.app.classList.toggle('left-hidden');
+$('#v9menu').onclick = ()=>UI.app.classList.toggle('left-hidden');
+$('#sidebarBackdrop').onclick = ()=>UI.app.classList.add('left-hidden');
+$('#clearChat').onclick = ()=>{
+  if (!confirm('Siba ikiganiro?')) return;
+  const c = ensureConversation();
+  c.messages = []; c._welcomed = false; persistNow();
+  renderHistoryToDOM();
+  toast('Ikiganiro gisibwe','ok');
+};
+UI.composer.addEventListener('submit', handleSend);
+UI.input.addEventListener('input', ()=>{
+  const has = UI.input.value.trim().length > 0;
+  UI.composer.classList.toggle('has-text', has);
+  requestAnimationFrame(()=>{
+    UI.input.style.height = 'auto';
+    UI.input.style.height = Math.min(UI.input.scrollHeight, 120) + 'px';
+  });
+});
+UI.input.addEventListener('keydown', e=>{
+  if (e.key==='Enter' && !e.shiftKey) { e.preventDefault(); handleSend(); }
+});
+$$('.suggestion').forEach(s=>s.onclick=()=>{
+  UI.input.value = s.dataset.text;
+  UI.input.dispatchEvent(new Event('input'));
+  UI.input.focus();
+});
+$('#micButton').onclick = ()=>{
+  if (recognition) stopSTT(); else startSTT();
+};
+$('#attachButton').onclick = ()=>toast('Dosiye zizaza vuba.');
 
-function updateWelcome() {
-  const name = state.userName || '';
-  const lang = state.detectedLanguage || 'rw';
-  const content = getLangContent(lang);
-  document.getElementById('welcomeGreeting').textContent = name ? `${content.greeting}, ${name}` : content.greeting;
-  document.getElementById('welcomeGreeting').style.opacity = '1';
-  document.getElementById('messageInput').placeholder = content.placeholder;
-  document.getElementById('scrollBottom').innerHTML = `<i class="fas fa-arrow-down"></i> ${content.scrollBottom}`;
-  document.getElementById('statusText').textContent = content.status;
+/* Stop button while streaming: send button becomes stop */
+UI.composer.addEventListener('click', e=>{
+  const btn = e.target.closest('.send');
+  if (btn && UI.composer.classList.contains('busy') && CURRENT_ABORT) {
+    e.preventDefault();
+    CURRENT_ABORT.abort();
+    toast('Byahagaritswe');
+  }
+}, true);
+
+/* Keyboard shortcuts */
+document.addEventListener('keydown', e=>{
+  const mod = e.ctrlKey || e.metaKey;
+  if (mod && e.key.toLowerCase()==='k') { e.preventDefault(); $('#newChat').click(); }
+  if (mod && e.key==='/') { e.preventDefault(); UI.app.classList.toggle('left-hidden'); }
+  if (e.key==='Escape') {
+    if (CURRENT_ABORT) { CURRENT_ABORT.abort(); toast('Byahagaritswe'); }
+    if (!$('#authModal').hidden) { $('#authSkip').click(); }
+  }
+});
+
+/* Hash routing */
+window.addEventListener('hashchange', ()=>{
+  const name = (location.hash||'#/home').replace('#/','');
+  if (PAGES[name]) renderPage(name);
+});
+
+/* Focus trap for modals */
+function trapFocus(modal){
+  const focusables = modal.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
+  if (!focusables.length) return;
+  const first = focusables[0], last = focusables[focusables.length-1];
+  modal.addEventListener('keydown', e=>{
+    if (e.key !== 'Tab') return;
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
 }
 
-function handleInput() {
-  const val = document.getElementById('messageInput').value.trim();
-  document.getElementById('sendBtn').disabled = !val || state.isGenerating;
-  document.getElementById('messageInput').style.height = 'auto';
-  document.getElementById('messageInput').style.height = Math.min(document.getElementById('messageInput').scrollHeight, 160) +
+/* ============================================================
+   CONSENT
+============================================================ */
+function maybeConsent(){
+  if (STATE.consent) return;
+  $('#consentModal').hidden = false;
+  trapFocus($('#consentModal'));
+  $('#consentAccept').focus();
+}
+$('#consentAccept').onclick = ()=>{
+  STATE.consent = true; persistNow();
+  $('#consentModal').hidden = true;
+  maybeAuth();
+};
+$('#consentDecline').onclick = ()=>{
+  $('#consentModal').hidden = true;
+  toast('Ntushobora gukoresha TYAZA utemeye.','error');
+};
+
+/* ============================================================
+   AUTH ONBOARDING
+============================================================ */
+function maybeAuth(){
+  if (STATE.onboarded) return;
+  if (typeof puter === 'undefined') return;
+  $('#authModal').hidden = false;
+  trapFocus($('#authModal'));
+  $('#authSignIn').focus();
+}
+$('#authSignIn').onclick = async ()=>{
+  try {
+    await puter.auth.signIn();
+    STATE.onboarded = true; persistNow();
+    $('#authModal').hidden = true;
+    toast('Murakaza neza kuri TYAZA 💜','ok');
+  } catch { toast('Kwinjira byanze. Ongera ugerageze.','error'); }
+};
+$('#authSkip').onclick = ()=>{
+  STATE.onboarded = true; persistNow();
+  $('#authModal').hidden = true;
+  toast('Uzakoresha TYAZA nta Puter — ibisubizo bizaba byoroshye.');
+};
+
+/* ============================================================
+   PWA (manifest injected; SW registration left to a real sw.js)
+============================================================ */
+(function pwa(){
+  try {
+    const manifest = {
+      name:'TYAZA', short_name:'TYAZA', start_url:'.', display:'standalone',
+      background_color:'#08051a', theme_color:'#08051a',
+      icons:[{src:'data:image/svg+xml;base64,'+btoa('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="40" fill="#8d38ff"/><text x="96" y="140" font-size="120" font-weight="900" text-anchor="middle" fill="#fff" font-family="Inter,sans-serif">T</text></svg>'), sizes:'192x192', type:'image/svg+xml'}]
+    };
+    const link = document.createElement('link');
+    link.rel = 'manifest';
+    link.href = 'data:application/manifest+json,' + encodeURIComponent(JSON.stringify(manifest));
+    document.head.appendChild(link);
+  } catch {}
+})();
+
+/* ============================================================
+   BOOT
+============================================================ */
+if (window.innerWidth <= 900) UI.app.classList.add('left-hidden');
+const initial = (location.hash||'#/home').replace('#/','');
+renderPage(PAGES[initial] ? initial : 'home');
+renderConvList();
+maybeConsent();
+window.addEventListener('beforeunload', persistNow);
+
+Bus.on('conv:update', renderConvList);
+
+});
+</script>
+</body>
+</html>
